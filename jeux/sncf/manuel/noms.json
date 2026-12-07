@@ -1,0 +1,8 @@
+{
+  "_": "Tenu à la main. refuser : nom (d'un des fichiers officiels) à ne pas accepter, avec la raison. ajouter : gare (nom du fichier SNCF) → autres noms officiels absents des fichiers.",
+  "refuser": {
+    "Avignon-Terminal TER": "point technique de SNCF Réseau (même code UIC qu'Avignon TGV), pas un nom de gare",
+    "Brion-Montral-la-Cluse": "faute de frappe de la liste de SNCF Réseau (Montréal-la-Cluse)"
+  },
+  "ajouter": {}
+}

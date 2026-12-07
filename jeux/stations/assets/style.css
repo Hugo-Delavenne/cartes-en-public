@@ -1,0 +1,6 @@
+/* Stations en commun : ajouts à commun/style.css. Badges des lignes, selon le mode (le champ « plaque » est commun). */
+.badge-rer { border-radius: 4px; }
+.badge-train { border-radius: 5px; }
+.badge-tram { border-radius: 3px; }
+.badge-val, .badge-funiculaire, .badge-cable { border-radius: 4px; font-weight: 700; }
+.badge-futur { border-style: dashed; }

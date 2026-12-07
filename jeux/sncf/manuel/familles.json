@@ -1,0 +1,31 @@
+{
+  "_": "Tenu à la main : noms des gares de chaque famille de quêtes (titres et descriptions dans lang/*.php, clés fam.ID).",
+  "_tgv": "Gares TGV à l'écart de la ville qu'elles desservent, plus loin que son centre et que sa gare principale (décision de l'utilisateur, 13 octobre 2026 ; Calais - Fréthun et Futuroscope confirmées le 14 octobre).",
+  "tgv": [
+    "Haute Picardie TGV",
+    "Calais - Fréthun",
+    "Champagne-Ardenne TGV",
+    "Meuse TGV",
+    "Lorraine TGV",
+    "Vendôme - Villiers-sur-Loir TGV",
+    "Futuroscope",
+    "Le Creusot - Montceau-les-Mines - Montchanin TGV",
+    "Mâcon Loché TGV",
+    "Lyon Saint-Exupéry TGV",
+    "Valence TGV Rhône-Alpes Sud",
+    "Avignon TGV",
+    "Aix-en-Provence TGV",
+    "Nîmes Pont du Gard",
+    "Montpellier Sud de France",
+    "Besançon Franche-Comté TGV",
+    "Belfort - Montbéliard TGV"
+  ],
+  "_aero": "Gares des aéroports, avec ou sans le mot dans leur nom (Lyon Saint-Exupéry TGV).",
+  "aero": [
+    "Aéroport Charles de Gaulle 2 TGV",
+    "Lyon Saint-Exupéry TGV",
+    "Vitrolles Aéroport Marseille Provence",
+    "Entzheim Aéroport",
+    "Aulnat Aéroport"
+  ]
+}

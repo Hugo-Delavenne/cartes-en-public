@@ -1,0 +1,661 @@
+# SNCF en commun : rapport de construction des données
+
+Écrit par `outils/build.py` à chaque construction. À relire après une mise à jour des sources.
+
+## Comptes
+
+- Fichier « Gares de voyageurs » : 2792 gares.
+- Gares du jeu : **2416**, sous **2416** noms (0 noms portés par plusieurs gares).
+- Lignes du réseau ferré national avec au moins 5 noms du jeu : **159** (0 avec leur nom officiel).
+- Départements avec au moins une gare : 92 ; régions : 12.
+
+## Périmètre
+
+Règle : une gare est gardée si au moins un train (TER, Intercités, TGV, OUIGO, ICE, Lyria, tram-train…) s'y arrête pendant la période du GTFS « Horaires SNCF ». Le GTFS ne contient ni le Transilien ni le RER : les gares desservies seulement par eux sortent. Exceptions tenues à la main : `manuel/perimetre.json`.
+
+- Gares d'Île-de-France écartées (pas de TER, Intercités ni TGV) : 369.
+- Gares hors Île-de-France desservies seulement par car : 11.
+  - Azay-le-Rideau (37014)
+  - Ballan-Miré (37018)
+  - Bellac (87011)
+  - Druye (37099)
+  - Lathus-Saint-Rémy (86120)
+  - Le Dorat (87059)
+  - Nantiat (87103)
+  - Nieul (87107)
+  - Peyrilhac - Saint-Jouvent (87118)
+  - Rivarennes (37200)
+  - Sarre-Union (67434)
+- Gares hors Île-de-France sans aucun service dans le GTFS : 20.
+  - Boran-sur-Oise (60086)
+  - Chaumont-en-Vexin (60143)
+  - Chézy-sur-Marne (02186)
+  - Dordives (45127)
+  - Ferrières - Fontenay (45148)
+  - Gisors (27284)
+  - Gournay - Ferrières (76260)
+  - La Borne Blanche (60482)
+  - La Ferté-Milon (02307)
+  - Lavilletertre (60356)
+  - Le Pont-de-Claix (38317)
+  - Liancourt-Saint-Pierre (60361)
+  - Marchezais - Broué (28062)
+  - Mareuil-sur-Ourcq (60380)
+  - Nogent-l'Artaud - Charly (02555)
+  - Ormoy-Villers (60479)
+  - Précy-sur-Oise (60513)
+  - Saint-Leu-d'Esserent (60584)
+  - Sérifontaine (60616)
+  - Trie-Château (60644)
+- Gardées parce qu'elles sont en bout de ligne tracé (sans elles, la ligne dessinée finit dans le vide) : 4.
+  - Chinon (37072, car seulement dans le GTFS)
+  - Malesherbes (45191, aucun service dans le GTFS)
+  - Pointe de Grave (33544, aucun service dans le GTFS)
+  - Viévola (06163, aucun service dans le GTFS)
+- Sans train, au milieu d'une ligne tracée, écartées : Azay-le-Rideau, Ballan-Miré, Bellac, Boran-sur-Oise, Chaumont-en-Vexin, Chézy-sur-Marne, Dordives, Druye, Ferrières - Fontenay, Gisors, Gournay - Ferrières, La Borne Blanche, La Ferté-Milon, Lathus-Saint-Rémy, Lavilletertre, Le Dorat, Liancourt-Saint-Pierre, Marchezais - Broué, Mareuil-sur-Ourcq, Nantiat, Nieul, Nogent-l'Artaud - Charly, Ormoy-Villers, Peyrilhac - Saint-Jouvent, Précy-sur-Oise, Rivarennes, Saint-Leu-d'Esserent, Sérifontaine, Trie-Château.
+- Sans train, loin des voies tracées, écartées : Sarre-Union.
+- Gardées à la main sans train dans le GTFS : 14.
+  - Belz - Ploemel
+  - Blonville-sur-Mer - Benerville
+  - Dives-sur-Mer - Cabourg
+  - Dives-sur-Mer Port Guillaume
+  - Houlgate
+  - Kerhostin
+  - L'Isthme
+  - Les Sables Blancs
+  - Monte-Carlo Country Club
+  - Penthièvre
+  - Plouharnel - Carnac
+  - Quiberon
+  - Saint-Pierre-Quiberon
+  - Villers-sur-Mer
+- Arrêts du GTFS desservis par un train mais absents du fichier SNCF, gardés comme gares : 24.
+  - Bena Fanes (UIC 87784892, commune 66066, Car TER, Train TER)
+  - Bolquère - Eyne (UIC 87784801, commune 66020, Car TER, Train TER)
+  - Err (UIC 87784843, commune 66067, Car TER, Train TER)
+  - Estavar (UIC 87784827, commune 66167, Train TER)
+  - Fondettes - Saint-Cyr-sur-Loire (UIC 87571505, commune 37109, Train TER)
+  - Halte de Fontanil - Lycée de Drap (UIC 87565143, commune 06054, Car TER, Train TER)
+  - Jassonneix (UIC 87594085, commune 19136, Car TER, Train TER)
+  - Le Teil (UIC 87764472, commune 07319, Train TER)
+  - Loures - Barbazan (UIC 87611178, commune 65287, Car TER, Train TER)
+  - Luchon (UIC 87611236, commune 31042, Car TER, Train TER)
+  - Lutterbach (UIC 87182667, commune 68195, Car TER, Train TER)
+  - Marignac - Saint-Béat (UIC 87611194, commune 31316, Car TER, Train TER)
+  - Montaignac (UIC 87594135, commune 19143, Car TER, Train TER)
+  - Nyer (UIC 87784736, commune 66197, Train TER)
+  - Osséja (UIC 87784868, commune 66130, Car TER, Train TER)
+  - Planès (UIC 87784785, commune 66142, Train TER)
+  - Pont-de-Claix l'Étoile (UIC 87752899, commune 38317, Car TER, Train TER)
+  - Pérols-sur-Vézère (UIC 87592170, commune 19160, Car TER, Train TER)
+  - Sainte-Léocadie (UIC 87784850, commune 66181, Train TER)
+  - Saléchan - Siradan (UIC 87618710, commune 65398, Car TER, Train TER)
+  - Sauto (UIC 87784777, commune 66192, Train TER)
+  - Serdinya (UIC 87784702, commune 66193, Car TER, Train TER)
+  - Thuès les Bains (UIC 87784744, commune 66123, Car TER, Train TER)
+  - Ur les Escaldes (UIC 87784884, commune 66218, Car TER, Train TER)
+- Arrêts du GTFS hors de France, écartés : 148 (Bâle Saint-Jean, Le Locle Col des Roches et les gares étrangères).
+- Arrêts du tram-train urbain de Mulhouse seulement, écartés : Daguerre, Lutterbach Tram-train, Mulhouse Mairie, Mulhouse Porte Haute, Mulhouse République, Mulhouse Tour Nessel, Porte Jeune.
+- Écartées à la main (`manuel/perimetre.json`) : Monaco-Monte-Carlo.
+
+## Noms
+
+Nom affiché : celui du fichier SNCF « Gares de voyageurs », sans ce qui est entre parenthèses. Sont aussi acceptés les noms du GTFS (noms des applis SNCF) et de la « Liste des gares » de SNCF Réseau, sauf les noms abrégés ou coupés, les noms d'une autre gare et les noms revendiqués par plusieurs gares.
+
+### Autres noms officiels acceptés
+
+- Achiet-le-Grand : Achiet (GTFS)
+- Albi : Albi Ville (GTFS)
+- Ambérieu-en-Bugey : Ambérieu (RFN)
+- Andelot-en-Montagne : Andelot (GTFS)
+- Andorre – l’Hospitalet : L'Hospitalet-près-l'Andorre (RFN)
+- Andrézieux-Bouthéon : Andrézieux (GTFS)
+- Anse Halte : Anse (GTFS)
+- Arenc Euroméditerranée : Marseille Arenc Euroméditerranée (GTFS)
+- Aubazines - Saint-Hilaire : Aubazine-St-Hilaire (RFN)
+- Aurec-sur-Loire : Aurec (GTFS)
+- Avesnes-sur-Helpe : Avesnes (RFN)
+- Avignonet-Lauragais : Avignonet (GTFS)
+- Ay : Ay-Champagne (GTFS)
+- Aéroport Charles de Gaulle 2 TGV : Roissy-Aéroport-Charles-de-Gaulle 2-TGV (RER) (RFN)
+- Bagnac-sur-Célé : Bagnac (GTFS)
+- Bagnols-sur-Cèze : Bagnols (RFN)
+- Balsièges : Balsièges Bourg (GTFS)
+- Baraqueville Carcenac Peyralès : Baraqueville (GTFS)
+- Barentin : Barentin-Embranchement (RFN)
+- Bas - Monistrol-sur-Loire : Bas - Monistrol (GTFS)
+- Belfort : Belfort-Ville (GTFS)
+- Bellegarde-sur-Valserine : Bellegarde (GTFS)
+- Bellevigny : Belleville-Vendée (GTFS)
+- Bengy-sur-Craon : Bengy (GTFS)
+- Bersac-sur-Rivalier : Bersac (GTFS)
+- Bessay-sur-Allier : Bessay (GTFS)
+- Beuvry lès Béthune : Beuvry (Pas-de-Calais) (RFN)
+- Biganos Facture : Facture-Biganos (RFN)
+- Bitschwiller-lès-Thann : Bitschwiller (Haut-Rhin) (RFN)
+- Bohain-en-Vermandois : Bohain (GTFS)
+- Boisleux-au-Mont : Boisleux (GTFS)
+- Bonnières-sur-Seine : Bonnières (GTFS)
+- Boucau : Le Boucau (RFN)
+- Boucoiran-et-Nozières : Boucoiran (GTFS)
+- Boulazac : Boulazac Isle Manoire (GTFS)
+- Boulogne-sur-Mer : Boulogne-Ville (RFN)
+- Boën-sur-Lignon : Boën (GTFS)
+- Brebières : Brebières Sud (GTFS)
+- Breteuil : Breteuil-Embranchement (GTFS)
+- Brion - Montréal-la-Cluse : Brion - Montréal-la-Cluse Gare (GTFS)
+- Bussac-Forêt : Bussac (GTFS)
+- Byans-sur-Doubs : Byans (GTFS)
+- Béning-lès-Saint-Avold : Béning (RFN)
+- Calais : Calais Ville (GTFS)
+- Carhaix-Plouguer : Carhaix (GTFS)
+- Castillon-la-Bataille : Castillon (GTFS)
+- Cazères : Cazères-sur-Garonne (RFN)
+- Chalonnes-sur-Loire : Chalonnes (GTFS)
+- Chambourg-sur-Indre : Chambourg (GTFS)
+- Champagnole Paul-Émile Victor : Paul-Émile-Victor (RFN)
+- Champigny sur Yonne : Champigny (GTFS)
+- Chasseneuil-du-Poitou : Chasseneuil (Vienne) (RFN)
+- Chaux-des-Crotenay : La Chaux-des-Crotenay (GTFS)
+- Chemillé-en-Anjou : Chemillé (GTFS)
+- Chenonceaux : Chenonceaux-Chisseaux (RFN)
+- Cherbourg-en-Cotentin : Cherbourg (GTFS)
+- Chouzy-sur-Cisse : Chouzy (GTFS)
+- Châteaubriant : Châteaubriant Tram Train (GTFS)
+- Châtelaillon-Plage : Châtelaillon (GTFS)
+- Cloyes-sur-le-Loir : Cloyes (GTFS)
+- Collonges-lès-Premières : Collonges (GTFS)
+- Conches-en-Ouche : Conches (GTFS)
+- Cosne-Cours-sur-Loire : Cosne-sur-Loire (GTFS)
+- Croix du Prince : La Croix-du-Prince (RFN)
+- Dangé-Saint-Romain : Dangé (RFN)
+- Dijon : Dijon-Ville (RFN)
+- Dirinon : Dirinon Loperhet (RFN)
+- Dives-sur-Mer - Cabourg : Dives-Cabourg (RFN)
+- Domfront-en-Champagne : Domfront (GTFS)
+- Dompierre-sur-Helpe : Dompierre (GTFS)
+- Donges : Donges-Bonne Nouvelle (RFN)
+- Ecully - Tassin : Écully la Demi-Lune (GTFS)
+- Entzheim Aéroport : Entzheim (RFN)
+- Esvres sur Indre : Esvres (RFN)
+- Fondettes - Saint-Cyr-sur-Loire : Fondettes-St-Cyr (RFN)
+- Fontpédrouse : Fontpédrouse-St-Thomas-les-Bains (RFN)
+- Froncles Buxières : Froncles (GTFS)
+- Gallargues-le-Montueux : Gallargues (GTFS)
+- Gironde-sur-Dropt : Gironde (GTFS)
+- Givors : Givors Ville (GTFS)
+- Grigny le Sablon : Le Sablon (RFN)
+- Groisy - Thorens-Glières : Groisy - Thorens - La Caille (GTFS)
+- Haluchère Batignolles : Haluchère Batignolles Beaujoire (GTFS)
+- Hangest-sur-Somme : Hangest (RFN)
+- Haute Picardie TGV : TGV Haute Picardie (GTFS)
+- Hesdigneul-lès-Boulogne : Hesdigneul (GTFS)
+- Hoelschloch : Hoelschloch-Surbourg (GTFS)
+- Hundling : Hundling Hôtel de Ville (GTFS)
+- Ingrandes-Le Fresne-sur-Loire : Ingrandes (GTFS) ; Ingrandes-sur-Loire (RFN)
+- Isbergues : Berguette - Isbergues (GTFS)
+- Juvisy-sur-Orge : Juvisy (GTFS)
+- Kalhausen : Kalhausen Gare (GTFS)
+- L'Ariane La Trinité : L'Ariane (RFN)
+- L'Isle-sur-la-Sorgue - Fontaine-de-Vaucluse : L'Isle-Fontaine-de-Vaucluse (RFN)
+- La Bassée - Violaines : La Bassée (GTFS)
+- La Ciotat - Ceyreste : La Ciotat (RFN)
+- La Couronne : La Couronne Charente (GTFS)
+- La Forest-Landerneau : La Forest (RFN)
+- La Gouesnière - Cancale - Saint-Méloir-des-Ondes : La Gouesnière - Cancale (GTFS)
+- La Grave d'Ambarès : La Grave-d'Ambarès-Gare-Inférieure (RFN)
+- La Jonchère-Saint-Maurice : La Jonchère (GTFS)
+- La Pauline Hyères : La Pauline (GTFS)
+- La Rivière-Drugeon : La Rivière (GTFS)
+- La Rochelle : La Rochelle-Ville (RFN)
+- La Suze-sur-Sarthe : La Suze (GTFS)
+- La Teste-de-Buch : La Teste (GTFS)
+- La Ville-Dieu-du-Temple : Lavilledieu (GTFS)
+- Lacelle : La Celle-Corrèze (RFN) ; Lacelle Corrèze (GTFS)
+- Laragne-Montéglin : Laragne (GTFS)
+- Laroque-Timbaut : Laroque (GTFS)
+- Le Bouscat - Saint-Germaine : Le Bouscat Sainte-Germaine (GTFS)
+- Le Buisson-de-Cadouin : Le Buisson (GTFS)
+- Le Cateau-Cambrésis : Le Cateau (GTFS)
+- Le Creusot - Montceau-les-Mines - Montchanin TGV : Le Creusot-Montceau-Montchanin (RFN) ; Le Creusot-TGV (GTFS)
+- Le Fauga : Fauga (RFN)
+- Le Genest-Saint-Isle : Le Genest (GTFS)
+- Le Luc - Le Cannet : Le Luc-et-Le Cannet (RFN)
+- Le Monastier-Pin-Moriès : Le Monastier (GTFS)
+- Le Méridien La Ferrière : Le Méridien (RFN)
+- Le Pont-de-Beauvoisin : Pont-de-Beauvoisin (GTFS)
+- Le Tréport - Mers-les-Bains : Le Tréport-Mers (RFN)
+- Le Verdon-sur-Mer : Le Verdon (GTFS)
+- Le Vernet d'Ariège : Vernet-d'Ariège (RFN)
+- Les Aubrais : Les Aubrais-Orléans (RFN)
+- Les Eyzies-de-Tayac-Sireuil : Les Eyzies (GTFS)
+- Les Ormes : Les Ormes-sur-Vienne (RFN)
+- Les Quatre-Routes-du-Lot : Les Quatre-Routes (GTFS)
+- Les Églisottes-et-Chalaures : Les Églisottes (GTFS)
+- Lesparre-Médoc : Lesparre (GTFS)
+- Lille CHR : Lille Centre Hospitalier Régional (GTFS)
+- Livron-sur-Drôme : Livron (GTFS)
+- Longecourt-en-Plaine : Longecourt (GTFS)
+- Lorient Bretagne Sud : Lorient (GTFS)
+- Loriol-sur-Drôme : Loriol (GTFS)
+- Lorraine TGV : Lorraine-Louvigny-TGV (RFN)
+- Luc-la-Primaube : Luc-Primaube (GTFS)
+- Ludon-Médoc : Ludon (GTFS)
+- Lutterbach : Lutterbach (Haut-Rhin) (RFN)
+- Lézignan-Corbières : Lézignan (Aude) (RFN)
+- Maison Blanche : Reims Maison Blanche (GTFS)
+- Maresquel-Ecquemicourt : Maresquel (GTFS)
+- Marsac-sur-L'isle : Marsac (Dordogne) (RFN)
+- Massiac - Blesle : Massiac (RFN)
+- Mauzac-et-Grand-Castang : Mauzac (GTFS)
+- Mauzé-sur-le-Mignon : Mauzé (GTFS)
+- Metz : Metz-Ville (RFN)
+- Miniac-Morvan : Miniac (GTFS)
+- Mont-Dauphin - Guillestre : Montdauphin-Guillestre (RFN)
+- Montaignac : Montaignac-St-Hippolyte (RFN)
+- Montaigu : Montaigu-Vendée (RFN)
+- Montaigut-le-Blanc : Montaigut (GTFS)
+- Montescourt-Lizerolles : Montescourt (GTFS)
+- Montlouis-sur-Loire : Montlouis (GTFS)
+- Montluçon : Montluçon-Ville (RFN)
+- Morgny-la-Pommeraye : Morgny (GTFS)
+- Mulhouse : Mulhouse-Ville (RFN)
+- Mulhouse Musées : Mulhouse-Musées (Tram/Train) (RFN)
+- Mulhouse Zu Rhein Tram-Train : Zu Rhein (GTFS)
+- Mâcon : Mâcon-Ville (RFN)
+- Mézidon-Canon : Mézidon (RFN)
+- Naintré : Naintré les Barres (GTFS)
+- Nancy : Nancy-Ville (RFN)
+- Neuville-sur-Sarthe : Neuville (GTFS)
+- Nice : Nice-Ville (GTFS)
+- Novéant-sur-Moselle : Novéant (RFN)
+- Noyen-sur-Sarthe : Noyen (GTFS)
+- Nurieux-Volognat : Nurieux (RFN) ; Nurieux Gare (GTFS)
+- Nyer : Nyers (RFN)
+- Nîmes : Nîmes Centre (GTFS)
+- Obermodern-Zutzendorf : Obermodern (GTFS)
+- Olette - Canaveilles : Olette - Canaveilles les Bains (GTFS)
+- Ostricourt : Halte d'Ostricourt (RFN)
+- Ourscamp : Ourscamps (GTFS)
+- Pagny-le-Château : Pagny (GTFS)
+- Paris Austerlitz : Paris-Austerlitz-Souterrain (RFN)
+- Paris Bercy Bourgogne - Pays d'Auvergne : Paris-Bercy (RFN)
+- Paris Gare de Lyon : Paris Gare de Lyon Hall 1 - 2 (GTFS) ; Paris-Gare-de-Lyon-Souterrain (RFN)
+- Paris Gare du Nord : Paris-Nord (RFN) ; Paris-Nord-Souterraine (RFN) ; Paris-Nord-Surface (RFN)
+- Paris Montparnasse : Paris Montparnasse Hall 1 - 2 (GTFS) ; Paris Montparnasse Vaugirard (GTFS) ; Paris-Montparnasse-Pasteur (RFN) ; Paris-Vaugirard (RFN)
+- Penne-d'Agenais : Penne (GTFS)
+- Pihen-lès-Guînes : Pihen (GTFS)
+- Pleudihen-sur-Rance : Pleudihen (GTFS)
+- Pont-de-Buis : Pont-de-Buis Lès Quimerc'h (RFN)
+- Pontcharra sur Bréda : Pontcharra-sur-Breda-Allevard (RFN)
+- Pruniers-en-Sologne : Pruniers (GTFS)
+- Pérols-sur-Vézère : Pérols (RFN)
+- Rabastens - Coufouleux : Rabastens - Couffouleux (GTFS)
+- Rang-du-Fliers - Verton - Berck : Rang-du-Fliers-Verton (RFN)
+- Razac-sur-l'Isle : Razac (GTFS)
+- Reichshoffen : Reichshoffen-Ville (RFN)
+- Reignac-sur-Indre : Reignac (GTFS)
+- Reignier-Ésery : Reignier (GTFS)
+- Revigny-sur-Ornain : Revigny (GTFS)
+- Ria-Sirach : Ria (GTFS)
+- Ribécourt-Dreslincourt : Ribécourt (GTFS)
+- Romanèche-Thorins : Romanèche-Thorins-Maison Blanche (GTFS)
+- Romorantin-Lanthenay : Romorantin (Voie étroite) (RFN) ; Romorantin Blanc Argent (GTFS)
+- Roquebrune-Cap-Martin : Cap-Martin-Roquebrune (RFN)
+- Roquesérière - Buzet : Roquesérière (RFN)
+- Rosières-en-Santerre : Rosières (GTFS)
+- Ruffey-lès-Echirey : Ruffey (GTFS)
+- Saincaize-Meauce : Saincaize (GTFS)
+- Saint-Amand-Longpré : Saint-Amand de Vendôme (GTFS)
+- Saint-André-lez-Lille : Saint-André (GTFS)
+- Saint-Antoine : St-Antoine (MR) (RFN)
+- Saint-Blaise-la-Roche Poutay : Saint-Blaise-la-Roche (GTFS)
+- Saint-Christophe-Vallon : Saint-Christophe (GTFS)
+- Saint-Cyprien : St-Cyprien-en-Dordogne (RFN)
+- Saint-Cyr-en-Val La Source : Saint-Cyr-en-Val (GTFS)
+- Saint-Denis-lès-Martel : Saint-Denis-Près-Martel (GTFS)
+- Saint-Erme-Outre-et-Ramecourt : Saint-Erme (GTFS)
+- Saint-Geours-de-Maremne : Saint-Geours (GTFS)
+- Saint-Gervais-les-Bains Le Fayet : Saint-Gervais-les-Bains (GTFS)
+- Saint-Gilles Lycée Haut-Rhin : St-Gilles (RFN)
+- Saint-Hilaire-sur-Helpe : Saint-Hilaire (GTFS)
+- Saint-Jean-de-Maurienne Arvan : Saint-Jean-de-Maurienne (RFN)
+- Saint-Laurent-de-la-Prée - Fouras : St-Laurent-de-la-Prée (RFN)
+- Saint-Laurent-en-Grandvaux : St-Laurent (Jura) (RFN)
+- Saint-Mathurin-sur-Loire : Saint-Mathurin (GTFS)
+- Saint-Paterne-Racan : Saint-Paterne (GTFS)
+- Saint-Quentin en Yvelines - Montigny-le-Bretonneux : Saint-Quentin en Yvelines (GTFS)
+- Saint-Roch : St-Roch (Somme) (RFN)
+- Saint-Saturnin-lès-Avignon : St-Saturnin-d'Avignon (RFN)
+- Saint-Savinien : St-Savinien-sur-Charente (RFN)
+- Saint-Victor-l'Abbaye : St-Victor (RFN)
+- Saint-Yrieix-la-Perche : Saint-Yrieix (GTFS)
+- Salon-de-Provence : Salon (GTFS)
+- Salses-le-Château : Salses (GTFS)
+- Sarlat-la-Canéda : Sarlat (GTFS)
+- Saubusse : Saubusse-les-Bains (RFN)
+- Septèmes-les-Vallons : Septèmes (GTFS)
+- Servon-sur-Vilaine : Servon (GTFS)
+- Simiane-Collongue : Simiane (GTFS)
+- Sotteville-lès-Rouen : Sotteville (GTFS)
+- Strasbourg : Strasbourg-Ville (RFN)
+- Sérézin-du-Rhône : Sérézin (GTFS)
+- Sévérac-d'Aveyron : Sévérac-le-Château (GTFS)
+- Tarascon : Tarascon-sur-Rhône (GTFS)
+- Terrasson-Lavilledieu : Terrasson (GTFS)
+- Teting-sur-Nied : Teting (RFN)
+- Thiaville-sur-Meurthe : Thiaville (GTFS)
+- Thouaré-sur-Loire : Thouaré (GTFS)
+- Thuès Carença : Thuès (RFN)
+- Torfou-Sèvremoine : Torfou (GTFS)
+- Toulon Sainte-Musse : Ste-Musse (RFN)
+- Tourville-la-Rivière : Tourville (GTFS)
+- Urçay - La Perche : Urçay (GTFS)
+- Valdahon : Le Valdahon (GTFS)
+- Valdahon Camp Militaire : Le Valdahon Camp Militaire (GTFS)
+- Valence : Valence Ville (GTFS)
+- Valence TGV Rhône-Alpes Sud : Valence-TGV (RFN)
+- Vallon-en-Sully : Vallon (RFN)
+- Velars-sur-Ouche : Velars (GTFS)
+- Vendeuvre-sur-Barse : Vendeuvre (GTFS) ; Vendeuvre (Aube) (RFN)
+- Vendôme - Villiers-sur-Loir TGV : Vendôme - Villiers-sur-Loir (GTFS)
+- Venerque - Vernet : Venerque - Le Vernet (GTFS)
+- Vern-sur-Seiche : Vern (GTFS)
+- Verrey-sous-Salmaise : Verrey (GTFS)
+- Vierzon : Vierzon-Ville (RFN)
+- Vieux-Thann Zone Industrielle : Vieux-Thann ZI (RFN)
+- Villeneuve-Loubet : Villeneuve-Loubet-Plage (GTFS)
+- Voivres-lès-le-Mans : Voivres (GTFS)
+- Walbach : Walbach - La Forge (GTFS)
+- Waligator Parc : Walygator parc (GTFS)
+- Wihr-au-Val - Soultzbach : Wihr-au-Val-Soultzbach-les-Bains (RFN)
+- Ygos-Saint-Saturnin : Ygos (GTFS)
+- Éguzon-Chantôme : Éguzon (GTFS)
+- Étang-sur-Arroux : Étang (RFN)
+- Évreux Normandie : Évreux-Embranchement (RFN)
+
+### Noms écartés
+
+Abrégés ou coupés :
+
+- Fontpédrouse : « Fontpédrouse St-Thomas les B. » (GTFS)
+- L'Isle-sur-la-Sorgue - Fontaine-de-Vaucluse : « L'Isle-sur-Sorgue - Fontaine-V » (GTFS)
+- La Bastide - Saint-Laurent-les-Bains : « La Bastide-St-Laurent-les-B. » (GTFS)
+- Moûtiers - Salins - Brides-les-Bains : « Moûtiers-Salins-Brides-les-B. » (GTFS)
+- Paris Bercy Bourgogne - Pays d'Auvergne : « Paris Bercy Bourg. Pays d'Auv. » (GTFS)
+- Vitrolles Aéroport Marseille Provence : « Vitrolles Aéroport Marseille P » (GTFS)
+
+Nom d'une autre gare :
+
+- Marsac-sur-L'isle : « Marsac (Dordogne) » (RFN) est le nom de Marsac
+
+Revendiqués par plusieurs gares :
+
+
+Refusés à la main (`manuel/noms.json`) :
+
+- Avignon TGV : « Avignon-Terminal TER » (RFN)
+- Brion - Montréal-la-Cluse : « Brion-Montral-la-Cluse » (RFN)
+
+## Lignes (quêtes)
+
+Sans fichier `lignes.csv`, le nom d'une ligne est fait de ses gares extrêmes (par point kilométrique).
+
+- 590000 Les Aubrais – Albias : 46 noms
+- 550000 Dourdan – Notre-Dame-d'Oé : 13 noms
+- 593000 Mennetou-sur-Cher – Véretz - Montlouis : 13 noms
+- 600000 La Ferté-Imbault – Valençay : 13 noms
+- 690000 Vierzon Forges – Saincaize-Meauce : 11 noms
+- 695000 Saint-Florent-sur-Cher – Montluçon : 11 noms
+- 594000 Joué-lès-Tours – Loches : 10 noms
+- 830000 Paris Gare de Lyon – L'Estaque : 85 noms
+- 760000 Les Perrières – Chagny : 18 noms
+- 852000 Orchamps – Héricourt : 17 noms
+- 878000 Andelot-en-Montagne – Brion - Montréal-la-Cluse : 12 noms
+- 753000 Laroche - Migennes – Clamecy : 11 noms
+- 860000 Ouges – Louhans : 11 noms
+- 872000 Besançon Mouillère – Morteau : 11 noms
+- 850000 Genlis – Labergement-Sainte-Marie : 10 noms
+- 880000 Mouchard – Bourg-en-Bresse : 9 noms
+- 752000 Le Creusot - Montceau-les-Mines - Montchanin TGV – Aix-en-Provence TGV : 6 noms
+- 769000 Paray-le-Monial – Blanzy : 6 noms
+- 849000 Dijon Porte Neuve – Is-sur-Tille : 6 noms
+- 854000 Danjoutin – Delle : 6 noms
+- 770000 Dompierre Sept Fons – Paray-le-Monial : 5 noms
+- 871000 Montferrand - Thoraise – Arc-et-Senans : 5 noms
+- 340000 Mantes-la-Jolie – Le Havre : 23 noms
+- 366000 Mantes-la-Jolie – Cherbourg-en-Cotentin : 23 noms
+- 430000 Neuville-sur-Sarthe – Mézidon-Canon : 12 noms
+- 350000 Montville – Dieppe : 7 noms
+- 395000 Dreux – Surdon : 6 noms
+- 405000 Briouze – Granville : 6 noms
+- 372000 Serquigny – Tourville-la-Rivière : 5 noms
+- 379000 Dives-sur-Mer - Cabourg – Blonville-sur-Mer - Benerville : 5 noms
+- 272000 Paris Gare du Nord – Ronchin : 42 noms
+- 242000 Villers-Saint-Paul – Jeumont : 35 noms
+- 301000 Arras – Dunkerque : 26 noms
+- 267000 Mont de Terre – Hirson : 25 noms
+- 295000 Lille Flandres – Les Fontinettes : 19 noms
+- 311000 Longueau – Boulogne-sur-Mer : 19 noms
+- 325000 Abancourt – Le Tréport - Mers-les-Bains : 19 noms
+- 229000 Dammartin - Juilly - Saint-Mard – Anor : 18 noms
+- 289000 Lille Porte de Douai – Saint-Pol-sur-Ternoise : 17 noms
+- 261000 Villers-Bretonneux – Laon : 13 noms
+- 321000 Saint-Roch – Morgny-la-Pommeraye : 11 noms
+- 250000 Maurois – Somain : 10 noms
+- 308000 Anvin – Étaples - Le Touquet : 10 noms
+- 316000 Montataire – Rochy-Condé : 10 noms
+- 259000 Montdidier – Douai : 9 noms
+- 314000 Boulogne Tintelleries – Calais : 9 noms
+- 082000 Courcy - Brimont – Laon : 8 noms
+- 232000 Estrées-Saint-Denis – Boves : 8 noms
+- 269000 Lezennes – Baisieux : 6 noms
+- 284000 Pont de Sallaumines – Dourges : 5 noms
+- 286000 Sallaumines – Bauvin - Provin : 5 noms
+- 304000 Coudekerque-Branche – Beau Marais : 5 noms
+- 307000 Maroeuil – Tincques : 5 noms
+- 070000 La Ferté-sous-Jouarre – Strasbourg : 43 noms
+- 115000 Strasbourg – Saint-Louis : 27 noms
+- 001000 Paris Est – Mulhouse : 26 noms
+- 205000 Fismes – Givet : 26 noms
+- 110000 Strasbourg – Provenchères-sur-Fave : 23 noms
+- 130000 Lutterbach – Kruth : 17 noms
+- 145000 Strasbourg – Lauterbourg : 16 noms
+- 119000 Colmar Saint-Joseph – Metzeral : 15 noms
+- 042000 Einvaux – Luxeuil-les-Bains : 12 noms
+- 111000 Sélestat – Dorlisheim : 12 noms
+- 146000 Hoerdt – Wissembourg : 12 noms
+- 067000 Saint-Clément - Laronxe – Saint-Dié-des-Vosges : 11 noms
+- 085000 Verdun – Gandrange - Amnéville : 11 noms
+- 159000 Haguenau – Béning-lès-Saint-Avold : 11 noms
+- 204000 Lumes – Hayange : 10 noms
+- 161000 Mommenheim – Sarreguemines : 9 noms
+- 090000 Frouard – Pagny-sur-Moselle : 8 noms
+- 140000 Berthelming – Metz : 8 noms
+- 172000 Rémilly – Forbach : 8 noms
+- 180000 Metz Nord – Hettange-Grande : 8 noms
+- 020000 Saint-Dizier – Bologne : 7 noms
+- 040000 Jarville-la-Malgrange – Pont-Saint-Vincent : 6 noms
+- 074000 Ay – Franchet d'Esperey : 6 noms
+- 060000 Arches – Remiremont : 5 noms
+- 089000 Onville – Metz : 5 noms
+- 515000 Tours – Saint-Nazaire : 36 noms
+- 530000 Nantes – Saint-Savinien : 22 noms
+- 525000 Les Sables-d'Olonne – Joué-lès-Tours : 13 noms
+- 561000 Fondettes - Saint-Cyr-sur-Loire – Arnage : 12 noms
+- 450000 Le Mans – Angers Maître École : 10 noms
+- 519000 Haluchère Batignolles – Châteaubriant : 10 noms
+- 516000 Saint-Nazaire – Le Croisic : 7 noms
+- 534000 Rezé Pont Rousseau – Challans : 6 noms
+- 523000 La Possonnière – Bressuire : 5 noms
+- 536000 Sainte-Pazanne – La Bernerie-en-Retz : 5 noms
+- 420000 Paris Montparnasse – Brest : 77 noms
+- 470000 Pontchâteau – Dirinon : 22 noms
+- 415000 Saint-Lô – Landébia : 13 noms
+- 441000 Pontchaillou – Saint-Malo : 13 noms
+- 468000 Saint-Jacques-de-la-Lande – Massérac : 11 noms
+- 466000 Châteaubriant – La Poterie : 9 noms
+- 485000 Moustéru – Carhaix-Plouguer : 9 noms
+- 486000 Gourland – Paimpol : 9 noms
+- 473000 Belz - Ploemel – Quiberon : 8 noms
+- 570000 Paris Austerlitz – Bordeaux Saint-Jean : 73 noms
+- 500000 Lucé – Sainte-Eulalie - Carbon-Blanc : 35 noms
+- 655000 Bordeaux Saint-Jean – Hendaye : 23 noms
+- 621000 Saint-Médard-de-Guizières – Tulle : 20 noms
+- 538000 Lusignan – La Jarrie : 12 noms
+- 584000 Bruges – Pointe de Grave : 12 noms
+- 629000 Saint-Émilion – Trémolat : 12 noms
+- 713000 Saint-Priest-Taurion – Ussel : 12 noms
+- 631000 Les Versannes – Laroque-Timbaut : 11 noms
+- 611000 L'Aiguille – Château-l'Évêque : 9 noms
+- 660000 Villefranque – Saint-Jean-Pied-de-Port : 8 noms
+- 664000 Croix du Prince – Bedous : 8 noms
+- 702000 Huriel – Marsac : 8 noms
+- 610000 Limoges Montjovis – Saillat - Chassenon : 6 noms
+- 613000 La Meyze – Varetz : 6 noms
+- 652000 Morcenx – Mont-de-Marsan : 5 noms
+- 640000 Bordeaux Saint-Jean – Marseillan Plage : 57 noms
+- 650000 Saint-Agne – Urt : 27 noms
+- 718000 Turenne – Montrabé : 23 noms
+- 669000 Villefranche - Vernet-les-Bains – Latour-de-Carol - Enveitg : 22 noms
+- 722000 Magalas – Neussargues : 21 noms
+- 810000 Tarascon – Sète : 19 noms
+- 672000 Pins-Justaret – Latour-de-Carol - Enveitg : 18 noms
+- 648000 Gallieni Cancéropôle – Auch : 15 noms
+- 723000 Le Monastier-Pin-Moriès – La Bastide - Saint-Laurent-les-Bains : 12 noms
+- 677000 Port-la-Nouvelle – Cerbère : 11 noms
+- 679000 Le Soler – Villefranche - Vernet-les-Bains : 9 noms
+- 736000 Castres – Luc-la-Primaube : 8 noms
+- 819000 Générac – Le Grau-du-Roi : 8 noms
+- 719000 Vayrac – Laroquebrou : 6 noms
+- 676000 Couffoulens - Leuc – Limoux : 5 noms
+- 701000 Viviez - Decazeville – Rodez : 5 noms
+- 738000 Saint-Sulpice – Vielmur-sur-Agout : 5 noms
+- 750000 Nemours - Saint-Pierre – Lyon Perrache : 46 noms
+- 905000 Vénissieux – Picon Busserine : 44 noms
+- 790000 Gannat – Fons - Saint-Mamert : 38 noms
+- 775000 Paray-le-Monial – Givors Canal : 20 noms
+- 896000 Saint-Gervais-les-Bains Le Fayet – Vallorcine : 19 noms
+- 798000 Lachaud Curmilhac – Saint-Étienne Carnot : 18 noms
+- 890000 Crépieux la Pape – Pougny - Chancy : 15 noms
+- 900000 Culoz – Modane : 15 noms
+- 720000 Figeac – Massiac - Blesle : 14 noms
+- 782000 Lyon Saint-Paul – Montrond-les-Bains : 14 noms
+- 784000 Aulnat Aéroport – Andrézieux-Bouthéon : 12 noms
+- 783000 Régny – Chazay - Marcilly : 9 noms
+- 883000 Pont-de-Veyle – Ambérieu-en-Bugey : 9 noms
+- 886000 Sathonay - Rillieux – Servas - Lent : 9 noms
+- 897000 Aix-les-Bains le Revard – Reignier-Ésery : 9 noms
+- 908000 Valence TGV Rhône-Alpes Sud – Moirans : 9 noms
+- 892000 Valleiry – Évian-les-Bains : 8 noms
+- 899000 Grésy-sur-Isère – Bourg-Saint-Maurice : 8 noms
+- 884000 Ceyzériat – Bellegarde-sur-Valserine : 7 noms
+- 895000 Saint-Pierre-en-Faucigny – Saint-Gervais-les-Bains Le Fayet : 7 noms
+- 909000 Grenoble Universités - Gières – Montmélian : 6 noms
+- 903000 Les Abrets - Fitilieu – Aiguebelette-le-Lac : 5 noms
+- 912000 Crest – Aspres-sur-Buëch : 5 noms
+- 930000 Grasse – Menton Garavan : 58 noms
+- 935000 Miramas – L'Estaque : 13 noms
+- 925000 Montfavet – Miramas : 12 noms
+- 945000 L'Ariane La Trinité – Breil-sur-Roya : 9 noms
+- 915000 Veynes Dévoluy – Briançon : 7 noms
+- 946000 Viévola – Breil-sur-Roya : 6 noms
+
+## Familles
+
+- tgv : 17 noms
+- aero : 5 noms
+
+## Voies dessinées
+
+Seules les voies parcourues par des trains de voyageurs sont dessinées : pour chaque couple d'arrêts consécutifs d'une course du GTFS, le plus court chemin le long des sections exploitées du réseau ferré national entre les deux gares ; pour une gare gardée sans train, le chemin vers ses deux gares gardées les plus proches. Les voies de fret, de service et les antennes sans gare ne sont pas dessinées.
+
+- Voies dessinées : 22352 km pris dans le fichier de formes, 20 km comblés par la liste des gares (tracé passant par les points de la ligne : trous du fichier de formes), 2 km de raccords, 49 km tout droit en dernier recours.
+- Tout droit (aucune voie entre ces deux arrêts consécutifs) :
+  - Wallers – Somain : 9.0 km
+  - Douai – Montigny-en-Ostrevent : 7.1 km
+  - Wallers – Raismes : 6.5 km
+  - Montigny-en-Ostrevent – Somain : 6.3 km
+  - Biganos Facture – Le Teich : 4.7 km
+  - Gujan-Mestras – La Hume : 3.7 km
+  - Le Teich – Gujan-Mestras : 3.6 km
+  - La Teste-de-Buch – Arcachon : 3.0 km
+  - Nantes – Rezé Pont Rousseau : 2.7 km
+  - La Hume – La Teste-de-Buch : 2.2 km
+- Voies ajoutées à la main (`manuel/voies.json`, tracé approximatif) : LGV Interconnexion Est, de Roissy à la LGV Sud-Est par Marne-la-Vallée Chessy; LGV Interconnexion Est, de Roissy à la LGV Nord (Vémars).
+- Lignes exploitées de plus de 20 km, avec des gares de voyageurs dans la liste de SNCF Réseau, dessinées sur moins de la moitié de leur longueur (sans train de voyageurs dans le GTFS, ou à vérifier) : 25.
+  - 002000 : 0 km dessinés sur 50
+  - 003000 : 0 km dessinés sur 23
+  - 030000 : 0 km dessinés sur 28
+  - 072000 : 10 km dessinés sur 71
+  - 088000 : 0 km dessinés sur 21
+  - 174000 : 0 km dessinés sur 20
+  - 177000 : 0 km dessinés sur 28
+  - 317000 : 13 km dessinés sur 46
+  - 329000 : 9 km dessinés sur 37
+  - 330000 : 0 km dessinés sur 110
+  - 334000 : 1 km dessinés sur 47
+  - 370000 : 0 km dessinés sur 20
+  - 460000 : 0 km dessinés sur 30
+  - 556000 : 23 km dessinés sur 70
+  - 559000 : 0 km dessinés sur 42
+  - 606000 : 0 km dessinés sur 53
+  - 649000 : 0 km dessinés sur 24
+  - 711000 : 20 km dessinés sur 63
+  - 762000 : 31 km dessinés sur 83
+  - 785000 : 9 km dessinés sur 29
+  - 838000 : 0 km dessinés sur 36
+  - 839000 : 0 km dessinés sur 32
+  - 923000 : 0 km dessinés sur 40
+  - 928000 : 0 km dessinés sur 24
+  - 990000 : 21 km dessinés sur 67
+- Extrémités du réseau dessiné vers une gare étrangère : 28.
+- Extrémités du réseau dessiné hors d'une gare (à vérifier) : 0.
+- Gares gardées loin de toute voie et de la liste des gares : Arcachon, Gujan-Mestras, La Hume, La Teste-de-Buch, Le Teich, Montigny-en-Ostrevent, Wallers.
+- Gares gardées sur aucune voie dessinée : aucune.
+- Trajets entre arrêts consécutifs plus de 1,3 fois plus longs qu'à vol d'oiseau (à vérifier) : 30.
+  - Provenchères-sur-Fave – Saales : 5 km à vol d'oiseau, chemin × 2.24
+  - Ambérieu-en-Bugey – Bellegarde-sur-Valserine : 41 km à vol d'oiseau, chemin × 1.98
+  - La Tour-du-Pin – Voiron : 25 km à vol d'oiseau, chemin × 1.95
+  - Brest – Quimper : 52 km à vol d'oiseau, chemin × 1.92
+  - Groisy - Thorens-Glières – La Roche-sur-Foron : 12 km à vol d'oiseau, chemin × 1.90
+  - Marvejols – Mende : 18 km à vol d'oiseau, chemin × 1.87
+  - La Rochelle – Luçon : 35 km à vol d'oiseau, chemin × 1.87
+  - Lyon Vaise – Chazay - Marcilly : 12 km à vol d'oiseau, chemin × 1.78
+  - Saint-Christophe-Vallon – Rodez : 18 km à vol d'oiseau, chemin × 1.70
+  - Saint-Dié-des-Vosges – Saales : 14 km à vol d'oiseau, chemin × 1.69
+  - Dirinon – Pont-de-Buis : 21 km à vol d'oiseau, chemin × 1.68
+  - Meyrargues – Aix-en-Provence : 16 km à vol d'oiseau, chemin × 1.68
+  - Dirinon – Châteaulin : 26 km à vol d'oiseau, chemin × 1.66
+  - Lyon Vaise – Lozanne : 13 km à vol d'oiseau, chemin × 1.65
+  - Grenoble – Saint-Marcellin : 31 km à vol d'oiseau, chemin × 1.58
+  - Coutances – Granville : 25 km à vol d'oiseau, chemin × 1.54
+  - Valence – Veynes Dévoluy : 85 km à vol d'oiseau, chemin × 1.53
+  - Chambéry - Challes-les-Eaux – Saint-Avre - La Chambre : 39 km à vol d'oiseau, chemin × 1.51
+  - Lyon Part Dieu – Clermont-Ferrand : 137 km à vol d'oiseau, chemin × 1.51
+  - Roanne – Riom - Châtel-Guyon : 75 km à vol d'oiseau, chemin × 1.48
+  - Roanne – Vichy : 50 km à vol d'oiseau, chemin × 1.47
+  - Frasne – Mouchard : 30 km à vol d'oiseau, chemin × 1.46
+  - Chambéry - Challes-les-Eaux – Saint-Jean-de-Maurienne Arvan : 47 km à vol d'oiseau, chemin × 1.45
+  - Grenoble – Lyon Saint-Exupéry TGV : 77 km à vol d'oiseau, chemin × 1.43
+  - Lyon Part Dieu – Bellegarde-sur-Valserine : 84 km à vol d'oiseau, chemin × 1.42
+  - Die – Veynes Dévoluy : 44 km à vol d'oiseau, chemin × 1.40
+  - Grenoble – Valence TGV Rhône-Alpes Sud : 62 km à vol d'oiseau, chemin × 1.39
+  - Bédarieux – Millau : 55 km à vol d'oiseau, chemin × 1.38
+  - Lyon Part Dieu – Grenoble : 92 km à vol d'oiseau, chemin × 1.35
+  - Rennes – Lorient Bretagne Sud : 132 km à vol d'oiseau, chemin × 1.34
+- Couples d'arrêts consécutifs non reliés : 3.
+  - 80253914 – 87193615
+  - 85010017 – 87745380
+  - 85010025 – 87745380
+
+## Positions
+
+Chaque gare est placée par sa position (Lambert-93 puis calage sur les contours) ; vérification : sa commune (code INSEE du fichier SNCF) doit la contenir.
+
+- Codes de commune absents des contours (communes fusionnées depuis) : 23 (Aiguebelle 73002, Belvezet 48023, Bourgtheroulde - Thuit-Hébert 27637, Chasseradès 48040, Chirac 48049, Courtalain - Saint-Pellerin 28356, Fougeré 49143, Hargicourt - Pierrepont 80419, La Bohalle 49032, La Hutte Coulombiers 72097, Laigné - Saint-Gervais 72287, Le Theil - La Rouge 61356, Les Abrets - Fitilieu 38165, Montmoreau 16294, Niversac 24439, Olonne-sur-Mer 85166, Pers 15150, Pierre-Bénite 69152, Pontmort 63068, Rountzenheim 67014, Torfou-Sèvremoine 49350, Veuves - Monteaux 41272, Virieu sur Bourbre 38293).
+- Gares à plus de 1 km de leur commune :
+  - Base Aérienne (41194) : 4.5 km
+  - Sérézin-du-Rhône (69276) : 4.0 km
+  - Quincieux (69207) : 1.4 km
+  - Danjoutin (90010) : 1.1 km

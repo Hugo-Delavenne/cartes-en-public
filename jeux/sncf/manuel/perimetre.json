@@ -1,0 +1,23 @@
+{
+  "_": "Tenu à la main. ajouter : gare du fichier SNCF gardée bien qu'aucun train ne s'y arrête pendant la période du GTFS (ligne saisonnière, travaux). retirer : gare écartée bien qu'un train s'y arrête. Nom exact du fichier SNCF (ou du GTFS pour un arrêt absent du fichier SNCF), avec la raison.",
+  "ajouter": {
+    "Belz - Ploemel": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Auray–Quiberon",
+    "Plouharnel - Carnac": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Auray–Quiberon",
+    "Les Sables Blancs": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Auray–Quiberon",
+    "Kerhostin": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Auray–Quiberon",
+    "L'Isthme": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Auray–Quiberon",
+    "Penthièvre": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Auray–Quiberon",
+    "Saint-Pierre-Quiberon": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Auray–Quiberon",
+    "Quiberon": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Auray–Quiberon",
+    "Blonville-sur-Mer - Benerville": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Côte Fleurie",
+    "Villers-sur-Mer": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Côte Fleurie",
+    "Houlgate": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Côte Fleurie",
+    "Dives-sur-Mer Port Guillaume": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Côte Fleurie",
+    "Dives-sur-Mer - Cabourg": "ligne d'été (aucun train d'octobre à mars dans le GTFS), Côte Fleurie",
+    "Monte-Carlo Country Club": "desservie par le TER pendant le tournoi de tennis, au printemps (gardée par l'utilisateur)"
+  },
+  "retirer": {
+    "Monaco-Monte-Carlo": "gare de Monaco, hors de France (les contours simplifiés la placent à Beausoleil)",
+    "Le Pont-de-Claix": "remplacée par la halte voisine Pont-de-Claix l'Étoile (arrêt du GTFS déjà gardé)"
+  }
+}

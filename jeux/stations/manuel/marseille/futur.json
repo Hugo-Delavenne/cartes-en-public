@@ -1,0 +1,11 @@
+{
+ "_": "Gares pas encore ouvertes, tenues à la main. « prolongements » : tronçons à venir de lignes existantes, gares dans l'ordre (la première est déjà en service). Positions : nœuds railway=tram_stop d'OpenStreetMap. Retirer d'ici une gare quand elle ouvre.",
+ "sources": [
+  "Val'Tram : stations et positions d'OpenStreetMap (octobre 2026), noms à confirmer à l'ouverture ; 11 stations selon la ville d'Aubagne, https://www.aubagne.fr/vivre-a-aubagne/se-deplacer-a-aubagne/valtram/",
+  "Ouverture début 2027 : Made in Marseille, https://madeinmarseille.net/made-in-sud/203741-valtram-nouveau-tramway-aubagne-bouilladisse-retard-2027/"
+ ],
+ "prolongements": {
+  "TA": {"nom": "Val'Tram", "ouverture": "début 2027 annoncé",
+         "troncons": [["Aubagne", "Centre-ville Voltaire", "Les Défensions", "Campagne Valérie", "Napollon Solans", "Pont-de-l'Étoile", "Le Cannet", "Roquevaire", "Auriol Saint-Zacharie", "La Destrousse", "La Chapelle", "La Bouilladisse"]]}
+ }
+}

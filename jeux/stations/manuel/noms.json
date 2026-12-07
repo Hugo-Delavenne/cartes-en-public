@@ -1,0 +1,19 @@
+{
+ "_": "Noms tenus à la main. Les noms acceptés sont tous les noms officiels d'IDFM de la gare (voir README) : nom de l'arrêt (Arrêts et lignes) ; nom de la gare avec son sous-titre, zone d'arrêt et zone de correspondance (Emplacement des gares). « renommer » : nom affiché remplacé par le nom de la gare (l'ancien reste accepté ; ajouter la nouvelle clé dans ids.json avec le même numéro). « refuser » : anciens noms à ne pas accepter, sous aucune forme.",
+ "renommer": {
+  "Aéroport CDG 1 (Terminal 3) - RER": "Aéroport Charles de Gaulle 1",
+  "Gare de Bellevue": "Bellevue",
+  "Gare de Chamarande": "Chamarande",
+  "Gare de Villiers Neauphle Pontchartrain": "Villiers-Neauphle Pontchartrain",
+  "Parking Pr": "Parking PR",
+  "Parking Px": "Parking PX"
+ },
+ "refuser": {
+  "Chevilly-Larue": [
+   "Porte de Thiais"
+  ],
+  "Marguerite Long": [
+   "Porte d'Asnières"
+  ]
+ }
+}

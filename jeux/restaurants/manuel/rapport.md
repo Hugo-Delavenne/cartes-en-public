@@ -1,0 +1,274 @@
+# Restaurants en commun : rapport de construction
+
+- 42e68813-bande-1.json : 2576 éléments, état d’OSM au 2026-07-15T15:22:01Z
+- 81356c25-bande-2.json : 6967 éléments, état d’OSM au 2026-06-01T08:52:28Z
+- 851e5d5b-bande-3.json : 9857 éléments, état d’OSM au 2026-07-15T15:22:01Z
+- ac9ddedd-bande-4.json : 2450 éléments, état d’OSM au 2026-07-24T11:04:51Z
+- chocolatiers.geojson : 334 éléments, état d’OSM au 2026-11-25T16:39:35Z
+- manuel/ajouts-osm.json : 1 éléments ajoutés ou corrigés à la main
+- 22183 éléments distincts
+
+- 18225 lieux gardés ; écartés : 361 sans nom, 3597 hors de Paris, 0 d’un autre type
+
+- 15141 noms ; 0 nouveaux depuis la construction précédente (manuel/ids.json)
+
+## Graphies réunies sous un même nom (195)
+
+Une même saisie les trouve toutes (article facultatif, apostrophe omise ou tapée comme une espace).
+
+- 3 frères / Les 3 Frères
+- 4 Saisons / Les 4 Saisons
+- 82 / Le 82
+- Africana / L'Africana
+- Alliance / L'Alliance
+- Angelina / L'Angelina
+- Artisan Boulanger Patissier / Artisan Boulanger Pâtissier / Artisan boulanger-pâtissier / L'Artisan Boulanger Pâtissier
+- Atlas / L'Atlas
+- Atmosphère / L'atmosphère
+- Auberge du Bonheur / L'Auberge du Bonheur
+- Babylone / Le Babylone
+- Baccara / Le Baccara
+- Bambou / Le Bambou
+- Bar du Marché / Le Bar du Marché
+- Basilicata / La Basilicata
+- BB / Le Bb
+- Bel'air / BelAir / Le Bel Air / Le Bel'Air
+- Berry / Le Berry
+- Biscotte / La Biscotte
+- Bistrot d'Antoine / Le Bistrot d'Antoine
+- Bonheur / Le Bonheur
+- Bonne Heure / La Bonne Heure
+- Bonne Nouvelle / La Bonne Nouvelle / Le Bonne Nouvelle
+- Boui-Boui / Le Boui-Boui
+- Boulange / La Boul'Ange / La Boulange
+- Brigade / La Brigade
+- Broche / La Broche
+- Bulle / La Bulle
+- Buvette / La Buvette / buvette
+- Cafe / Le Café
+- Café de Paris / Le Café de Paris
+- Café du Coin / Le Café Du Coin
+- Café Du Commerce / Café du Commerce / Le Café du Commerce
+- Café du Marché / Le Café du Marché
+- Café du Musée / Le Café du Musée
+- Café du Passage / Le Café du Passage
+- Café Du Théatre / Café du Théâtre / Café du théâtre / Le Café du Théâtre
+- Café Noir / Le Café Noir
+- Café Parisien / Le Café Parisien
+- Café Royal / Le Café Royal
+- Cafétéria / La Cafétéria
+- Camelia / Le Camelia / Le Camélia
+- Canailles / Les Canailles / Les canailles
+- Cantina / La Cantina
+- Cantine / La Cantine
+- Cantine Libanaise / La Cantine Libanaise
+- Cappadoce / La Cappadoce / Le Cappadoce
+- Capri / Le Capri
+- Capriccio / Le Capriccio
+- Casablanca / Le Casablanca
+- Cent Kilos / Les Cent Kilos
+- Chalet des Gaufres / Le chalet des gaufres
+- Chouette / La chouette
+- Code Bar / Le code bar
+- Conservatoire / Le Conservatoire
+- Copains / Les Copains
+- Cosy / Le Cosy
+- Cristal / Le Cristal
+- Croissanterie / La Croissanterie
+- Crêperie / La Creperie / La Crêperie
+- Dante / Le Dante
+- Dima / Le Dima
+- Débonnaire / Le Débonnaire
+- Délices / Les Délices
+- Empreinte / L'Empreinte
+- Epopée / L'Épopée
+- Esmeralda / L'Esmeralda
+- Falstaff / Le Falstaff
+- Ficelle / La Ficelle
+- FIEF / Le Fief
+- Fleurus / Le Fleurus
+- Flores / Le Florès
+- Floréal / Le Floréal
+- Fo'caccia / La Focaccia
+- Félicité / La Félicité
+- Gabriel / Le Gabriel
+- Gast / Le Gast
+- Gavroche / Le Gavroche
+- George / Le George
+- Gotham / Le Gotham
+- Gourmandine / La Gourmandine
+- Gourmandises / Les Gourmandises
+- Gourmet / Le Gourmet
+- Granite / Le Granite
+- Green Farmer's / Green farmers
+- Hasard / Le Hasard
+- Heure Sup' / L'heure Sup'
+- Idéal Bar / L'Idéal Bar / L'idéal Bar
+- Impasto / L'Impasto
+- Indochine / L'Indochine
+- Jaja / La Jaja
+- Jules / Le Jules
+- Julia / Le Julia
+- Kazdalerie / La Kazdalerie
+- Kiosk / Le Kiosk
+- Kozy / Le Kozy
+- L'Entr'Acte / L'Entracte
+- L'Escargot / Lescargot
+- L'etoile / Étoile
+- L'Ortensia / Ôrtensia
+- L'Osteria / Osteria
+- L'Ouzeri / L'ouzeri / Ouzeri
+- L'Unik / Unik
+- L'äderach / Läderach
+- La Boétie / Le Boétie
+- La Calumet / Le Calumet
+- La Duchesse / Le Duchesse
+- La Délice / Le Délice
+- La Liberté / Le Liberté / Liberté
+- La Lorraine / Le Lorraine
+- La Louise / Louise
+- La Maison Blanche / Maison Blanche
+- La Maison des Délices / Maison des délices
+- La Maison du Chocolat / Maison du Chocolat
+- La Maison Thaï / Maison Thaï
+- La Marguerite / Marguerite
+- La Moderne / Le Moderne
+- La Méditerranée / Le Méditerranée / Méditerranée
+- La Môme / Le Môme
+- La Papoterie / Papoterie
+- La Petite Cantine / Petite Cantine
+- La Piadineria / Piadineria
+- La Pita / Pita
+- La Pizza / Pizza
+- La plume / Plume
+- La Princesse / Princesse
+- La Source / Source
+- La station / Station
+- La Stella / La stella / Le Stella
+- La Table / Table
+- La Taverna / Taverna
+- La Tavola Calda / Tavola Calda
+- La Tiramisserie / Tiramisserie
+- La Toscana / Toscana
+- La Tradition Gourmande / Tradition gourmande
+- La Violette / Violette
+- La Virgule / Virgule
+- La Vittoria / Vittoria
+- Le Bar'Ouf / Le Barouf
+- Le Florentin / florentin
+- Le Louis / Louis
+- Le Lucky / Lucky
+- Le Lutetia / Le Lutétia / Lutetia
+- Le Lutèce / Lutèce
+- Le Mademoiselle / Mademoiselle
+- Le Magnolia / Magnolia
+- Le Maharaja / Maharaja
+- Le Marrakech / Marrakech
+- Le Mekong / Le Mékong / Mekong
+- Le Miam / Miam
+- Le mimosa / Mimosa
+- Le Moulin à Café / Moulin à Café
+- Le Mozart / Mozart
+- Le Ninas / Nina's
+- Le Pacha / Pacha
+- Le Pacha Grill / Pacha Grill
+- Le Pacifique / Pacifique
+- Le Paname / Paname
+- Le Papillon / Papillon
+- Le Paradis Du Fruit / Le Paradis du Fruit / Le Paradis du fruit / Paradis du Fruit
+- Le Paris / Paris
+- Le Paris Sud / Paris Sud
+- Le Pavillon / Pavillon
+- Le Phenix / Le Phénix / Phenix
+- Le Pierrot / Pierrot
+- Le point Bar / Point Bar
+- Le Rajasthan / Rajasthan
+- Le Rive Gauche / Rive gauche
+- Le Rollin / Rollin
+- Le Rond-Point / Rond-Point
+- Le Royal / Royal
+- Le Royal Bar / Royal Bar
+- Le Safran / Safran
+- Le Saigon / Saigon
+- Le Saint-Fargeau / Saint-Fargeau
+- Le Sauvage / Sauvage
+- Le Servan / Servan
+- Le Shana / Shana
+- Le Soleil d'or / Soleil d'Or / Soleil d'or
+- Le Soleil Levant / Le Soleil levant / Soleil Levant
+- Le Temple / Temple
+- Le Tire-Bouchon / Tire Bouchon
+- Le Trésor / Trésor
+- Le Valois / Valois
+- Le Victoria / Victoria
+- Le Visconti / Visconti
+- Le W / W
+- Le Zen / Zen
+- Le Zorba / Zorba
+- Le Zèbre / Zèbre
+- Les Pépites / Pépites
+- Momen'Tea / Momentea
+- New Delice's / New Delices
+- O'31 / O31
+- Sushi Ba'r / Sushi Bar / Sushi bar
+
+## Quêtes
+
+- 1e arrondissement : 781 noms
+- 2e arrondissement : 852 noms
+- 3e arrondissement : 577 noms
+- 4e arrondissement : 602 noms
+- 5e arrondissement : 925 noms
+- 6e arrondissement : 741 noms
+- 7e arrondissement : 424 noms
+- 8e arrondissement : 820 noms
+- 9e arrondissement : 1276 noms
+- 10e arrondissement : 1181 noms
+- 11e arrondissement : 1548 noms
+- 12e arrondissement : 882 noms
+- 13e arrondissement : 866 noms
+- 14e arrondissement : 784 noms
+- 15e arrondissement : 1090 noms
+- 16e arrondissement : 624 noms
+- 17e arrondissement : 1023 noms
+- 18e arrondissement : 1056 noms
+- 19e arrondissement : 703 noms
+- 20e arrondissement : 694 noms
+- type restaurant : 8096 noms
+- type fast_food : 2282 noms
+- type cafe : 2185 noms
+- type bar : 1968 noms
+- type boulangerie : 916 noms
+- type patisserie : 234 noms
+- type glacier : 74 noms
+- type chocolatier : 130 noms
+- cuisine francaise : 1406 noms
+- cuisine italienne : 1137 noms
+- cuisine japonaise : 734 noms
+- cuisine chinoise : 474 noms
+- cuisine vietthai : 500 noms
+- cuisine coreenne : 215 noms
+- cuisine indienne : 229 noms
+- cuisine libanaise : 203 noms
+- cuisine burger : 263 noms
+- cuisine kebab : 279 noms
+- cuisine crepe : 180 noms
+- cuisine bubble_tea : 138 noms
+- cuisine africaine : 112 noms
+- cuisine mediterraneenne : 111 noms
+- cuisine mexicaine : 55 noms
+- famille cafe : 409 noms
+- famille chez : 251 noms
+- famille villes : 281 noms
+- famille animaux : 221 noms
+- famille parente : 143 noms
+- quête bouillons : Le Bouillon Belge, Bouillon Champ De Mars, Bouillon Chartier, Bouillon Chartier Montparnasse, Bouillon de l'île, Le Bouillon de Liège, Bouillon de Paris, Bouillon des Vignes, Bouillon du Croissant, Bouillon Julien, Bouillon Passy, Bouillon Pigalle, Bouillon Racine, Bouillon République
+- quête michelin3 : Pavillon Ledoyen, L'Arpège, Epicure, Kei, Le Cinq, Gabriel, Le Pré Catelan, Pierre Gagnaire
+- quête michelin2 : Alliance, Restaurant David Toutain, Restaurant Guy Savoy, Hakuba, L'Ambroisie, La Scène, Le Clarence, Le Grand Restaurant, Le Jules Verne, Le Taillevent, Maison Rostang, Marsan, Le Meurice Alain Ducasse, Virtus
+- quête michelin1 : 114 Faubourg, Accents, Aida, Agapé, Akrame, Alain Geaam, Amâlia, Anne, Anona, Apicius, Astrance, Auguste, Automne, Baieta, Akiyoshi, Comice, Contraste, Datil, Divellec, ES, Espadon, FIEF, Fleur de Pavé, Frédéric Simonin, Frenchie, Geosmine, Granite, Jin, Restaurant Jean Imbert au Plaza Athénée, Archeste, L'Atelier de Joël Robuchon, La Grande Cascade, Restaurant Lasserre, Le Faham, George, Le Tout Paris, Le Violon d'Ingres, Maison Dubois, Mallory Gabsi, Mavrommatis, Monsieur Dior, Mosuke, Nakatani, Neige d'Été, NESO, Nhome, Nomicos, Omar Dhiab, Origines, L'Ortensia, Pages, Pertinence, Le Pur', Qui Plume la Lune, Quinsou, Relais Louis XIII, Restaurant H, Septime, Shabour, Sola, Le Solstice, Substance, Sushi B, Shunei, Tomy & Co, La Tour d'Argent, Restaurant Vaisseau, Yoshinori, Ze Kitchen Galerie, Le Sergent recruteur, Pantagruel
+- quête mof : Arnaud Larher, atelier Arnaud larher, Larher, Maison Arnaud Larher, Laurent Duchêne, Une Glace à Paris, La glacerie, Jean-Paul Hévin, Patrick Roger, Franck Kestener, Maison Caffet, Maison Georges Larnicol, Yves Thuriès, Les chocolats Yves Thuriès
+- chaînes (au moins 5 lieux) : 93 ; grandes chaînes : McDonald's (76), Starbucks (58), Subway (38), Paul (32), Jeff de Bruges (31), Amorino (27), Pret A Manger (24), Eric Kayser (23), Cojean (22), Burger King (21), Brioche Dorée (20), KFC (19), O'Tacos (18), Le Chocolat Alain Ducasse (16), Pizza Hut (16), Domino's (15), De Neuville (14), Sushi Shop (14), The Coffee (13), Leonidas (12), Maison Landemaine (12), Pierre Hermé (12), Bagelstein (11), Ernest & Valentin (11), Le Pain Quotidien (11), Five Guys (10), Indiana Café (10), Merci Jérôme ! (10), Mister Garden (10), Noir (10)
+
+- verdure : 1273 grands anneaux, 1998 petits ; eau OSM : 193
+- rues creusées dans les îlots : 29120 tronçons, 1960 places piétonnes
+- bâtiments : 101708 ; îlots : 6754 (5583 de loin)

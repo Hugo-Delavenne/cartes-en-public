@@ -1,0 +1,668 @@
+/* Cartes en commun : charte commune à tous les jeux (accueil, pages de partie, administration).
+   Chaque jeu peut ajouter jeux/<jeu>/assets/style.css (badges propres, détails de sa carte). Polices : polices.css. */
+
+:root {
+  color-scheme: light dark;
+  /* mêmes tons que le site des communes : gris bleutés, rouge de signalisation, bleu de plaque */
+  --fond: #eef1f4;
+  --papier: #f8f9fb;
+  --champ: #ffffff;
+  --encre: #17212c;
+  --doux: #5b6673;
+  --pale: #8f99a5;
+  --trait: #d4dae1;
+  --trait-leger: #e3e7ec;
+  --survol: #eef1f4;
+  --eclair: #fde3e7;
+  --barre: #dde3ea;
+  --accent: #1f3f99;
+  --signal: #c8102e;
+  --plaque-bleue: #1f3f99;
+  --ok: #1d7a46;
+  --erreur: #b0122b;
+  --erreur-fond: #fbe8eb;
+  --bouton: #17212c;
+  --bouton-texte: #ffffff;
+  --ombre: rgba(23, 33, 44, 0.12);
+  --flottant: rgba(248, 249, 251, 0.95);
+  --colonne: 400px;
+  --police-titre: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Avenir Next Condensed", sans-serif-condensed, sans-serif;
+  font-family: "Barlow", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--encre);
+  background: var(--fond);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0f151c;
+    --papier: #151c25;
+    --champ: #1b2430;
+    --encre: #e6ebf1;
+    --doux: #95a1af;
+    --pale: #66717f;
+    --trait: #283342;
+    --trait-leger: #1f2834;
+    --survol: #1b2430;
+    --eclair: #3b1f29;
+    --barre: #1f2834;
+    --accent: #6f94ff;
+    --signal: #d8243f;
+    --plaque-bleue: #2f57c9;
+    --ok: #4cc382;
+    --erreur: #ff6b7f;
+    --erreur-fond: #3a1d25;
+    --bouton: #e6ebf1;
+    --bouton-texte: #151c25;
+    --ombre: rgba(0, 0, 0, 0.45);
+    --flottant: rgba(21, 28, 37, 0.95);
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--encre); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+input, select { background: var(--champ); color: var(--encre); }
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+.petit { font-size: 0.82rem; color: var(--doux); }
+
+.langue {
+  border: 1px solid var(--trait); background: none; border-radius: 999px; padding: 1px 9px;
+  font-size: 0.78rem; color: var(--doux);
+}
+.langue:hover { color: var(--encre); border-color: var(--doux); }
+.entete-liens { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+a.lien-partage { text-decoration: none; display: inline-block; }
+.lien-partage.copie { color: var(--encre); border-color: var(--doux); }
+.entete-haut { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* ---------------------------------------------------------------- accueil */
+
+body.accueil { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.accueil-carte {
+  max-width: 34rem; background: var(--papier); border: 8px solid var(--signal); border-radius: 18px;
+  padding: 26px 30px; box-shadow: 0 0 0 3px var(--papier), 0 0 0 4px var(--trait), 0 10px 30px var(--ombre);
+}
+.accueil-carte h1 {
+  margin: 0 0 12px; font-family: var(--police-titre); font-size: 2rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.erreur { color: var(--erreur); font-weight: 600; }
+.bouton-principal {
+  background: var(--signal); color: #ffffff; border: 0; border-radius: 10px; padding: 12px 22px;
+  font-family: var(--police-titre); font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.bouton-principal:hover { opacity: 0.9; }
+.creation { margin-top: 18px; }
+.creation .petit { margin: 6px 0 16px; }
+.reglage { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; }
+.reglage input {
+  width: 6.5em; padding: 7px 10px; border: 1px solid var(--trait); border-radius: 8px;
+  background: var(--fond, transparent); color: var(--encre); font: inherit; text-align: right;
+}
+.reglage input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.reglage + .reglage, .reglage-case, .reglages-reserve, .reglages-limite { margin-top: 10px; }
+.reglages > .reglage-case:first-of-type { margin-top: 0; }
+.reglage-case { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+.reglage-case input { margin: 0; width: 1.1em; height: 1.1em; accent-color: var(--signal); }
+.reglages-limite[hidden], .reglages-reserve[hidden] { display: none; }
+.reglages-limite { margin-left: 1.6em; }
+.choix-carte { border: 0; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.choix-carte legend, .reglages legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.carte-groupe { display: grid; gap: 8px; padding-left: 12px; border-left: 3px solid var(--trait); }
+.carte-groupe-titre { margin: 4px 0 0; font-family: var(--police-titre); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--doux); }
+.carte-option {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: baseline; cursor: pointer;
+  padding: 10px 12px; border: 1px solid var(--trait); border-radius: 10px; background: var(--champ);
+}
+.carte-option:hover { border-color: var(--doux); }
+.carte-option:has(input:checked) { border-color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal); }
+.carte-option input { margin: 0; accent-color: var(--signal); }
+.carte-nom { font-family: var(--police-titre); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.carte-detail { grid-column: 2; font-size: 0.86rem; color: var(--doux); }
+.reglages { border: 0; margin: 0 0 4px; padding: 0; }
+.reglages + .reglages { margin-top: 16px; }
+.reglages-jeu { font-weight: 500; color: var(--doux); }
+.creation.un-jeu .reglages-jeu { display: none; }
+.accueil-carte a.bouton-principal { display: inline-block; text-decoration: none; }
+
+/* ---------------------------------------------------------------- partie */
+
+body.partie { height: 100vh; height: 100dvh; overflow: hidden; }
+/* ordinateur : commandes et volets à gauche, carte à droite ; téléphone : commandes, carte, volets */
+.cadre {
+  display: grid; grid-template-columns: var(--colonne) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "commandes carte" "volets carte"; height: 100%;
+}
+
+.zone-carte { grid-area: carte; position: relative; min-height: 0; overflow: hidden; background: var(--fond); }
+#carte { display: block; touch-action: none; cursor: grab; }
+#carte.glisse { cursor: grabbing; }
+#carte.sur-gare { cursor: pointer; }
+
+.carte-boutons {
+  position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px;
+}
+.carte-boutons button {
+  width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--trait);
+  background: var(--flottant); font-size: 17px; line-height: 1; color: var(--encre);
+  box-shadow: 0 1px 3px var(--ombre);
+}
+.carte-boutons button:hover { background: var(--papier); }
+.carte-boutons button { display: grid; place-items: center; padding: 0; }
+.carte-boutons svg { display: block; }
+#plein-ecran .i-sortir, #plein-ecran[aria-pressed="true"] .i-entrer, #rejeu .i-arret, #rejeu.en-cours .i-jouer { display: none; }
+#plein-ecran[aria-pressed="true"] .i-sortir, #rejeu.en-cours .i-arret { display: block; }
+
+.pastilles {
+  position: absolute; top: 10px; left: 10px; right: 56px; display: flex; flex-direction: column; align-items: flex-start;
+  gap: 6px; pointer-events: none;
+}
+.pastilles > * { pointer-events: auto; }
+.pastille-filtre {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--flottant); border: 1px solid var(--trait); border-radius: 999px;
+  padding: 4px 6px 4px 10px; font-size: 0.88rem; box-shadow: 0 1px 3px var(--ombre);
+}
+.pastille-filtre button { border: 0; background: none; font-size: 1.1rem; line-height: 1; padding: 0 4px; }
+.pastille-quete-tete { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.pastille-rejeu {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: var(--bouton); color: var(--bouton-texte); border-radius: 999px; padding: 4px 12px;
+  font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0.9;
+}
+.barre-rejeu { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--barre); }
+#barre-rejeu-avance { height: 100%; width: 0; background: var(--encre); }
+.infobulle {
+  position: absolute; z-index: 5; pointer-events: none; display: flex; flex-direction: column; gap: 3px;
+  background: var(--flottant); border: 1px solid var(--trait); border-radius: 8px;
+  padding: 6px 9px; box-shadow: 0 4px 14px var(--ombre); max-width: 260px; font-size: 0.88rem;
+}
+.chargement {
+  position: absolute; inset: 0; display: grid; place-items: center; color: var(--doux); font-size: 0.95rem;
+}
+
+/* ---------------------------------------------------------------- colonne */
+
+.commandes, .volets { background: var(--papier); border-right: 1px solid var(--trait); }
+.commandes { grid-area: commandes; padding: 14px 16px 6px; display: flex; flex-direction: column; gap: 10px; }
+.volets {
+  grid-area: volets; min-height: 0; overflow-y: auto; padding: 0 16px 24px; display: flex; flex-direction: column; gap: 10px;
+}
+.entete { display: flex; flex-direction: column; gap: 4px; }
+.entete .site {
+  font-family: var(--police-titre); font-weight: 700; font-size: 0.86rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--signal); text-decoration: none;
+}
+.entete .site:hover { text-decoration: underline; }
+.entete .site-jeu { color: var(--doux); }
+.entete .site-ligne {   /* « Cartes en commun · Jeu ▾ » : le nom du jeu ouvre « Mes parties » (partage.css) */
+  font-family: var(--police-titre); font-weight: 700; font-size: 0.86rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--signal);
+}
+.entete .jeu-choix { color: var(--encre); }
+.entete h1 {
+  margin: 0; font-family: var(--police-titre); font-weight: 700; font-size: 1.7rem; line-height: 1.2; cursor: text; border-radius: 6px; overflow-wrap: anywhere;
+}
+.entete h1:hover { background: var(--survol); }
+.entete h1.sans-titre { color: var(--pale); font-weight: 600; }
+#titre-champ { width: 100%; font-size: 1.2rem; font-weight: 700; padding: 3px 6px; border: 1px solid var(--trait); border-radius: 6px; }
+
+/* pseudo, couleur et « Autre appareil », à côté du nom de la partie */
+.moi-barre { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.ma-couleur {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; border: 0; padding: 0;
+  box-shadow: 0 0 0 2px var(--papier), 0 0 0 3px var(--trait);
+}
+.ma-couleur.vide { background: repeating-conic-gradient(var(--trait) 0 25%, var(--papier) 0 50%) 50% / 8px 8px !important; }
+.ma-couleur[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--papier), 0 0 0 4px var(--encre); }
+#pseudo {
+  flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid var(--trait); border-radius: 8px; font-size: 0.95rem;
+}
+.bouton-appareil {
+  flex: none; border: 1px solid var(--trait); background: var(--champ); border-radius: 8px; padding: 5px 9px;
+  font-size: 0.85rem; color: var(--doux);
+}
+.bouton-appareil[aria-expanded="true"] { color: var(--encre); border-color: var(--doux); }
+.nuancier { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; padding: 6px 0 2px; }
+.nuance { aspect-ratio: 1; border: 0; border-radius: 50%; padding: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12) inset; }
+.nuance[aria-checked="true"] { box-shadow: 0 0 0 2px var(--papier), 0 0 0 4px var(--encre); }
+.nuance:disabled { opacity: 0.18; cursor: not-allowed; }
+.appareil { border: 1px solid var(--trait); border-radius: 10px; padding: 4px 10px 10px; margin-top: 4px; }
+.appareil p { margin: 6px 0; font-size: 0.88rem; }
+.appareil .code { font-size: 1.35rem; font-weight: 750; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+#mon-lien { overflow-wrap: anywhere; }
+.code-form { display: flex; gap: 6px; }
+.code-form input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--trait); border-radius: 8px; text-transform: uppercase; }
+.code-form input::placeholder { text-transform: none; }
+.code-form button { border: 1px solid var(--trait); background: var(--champ); border-radius: 8px; padding: 6px 10px; }
+
+/* compteurs : grands chiffres centrés, comme sur le site des communes ; gares en premier, plus grand */
+.compteurs { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 2px 10px; text-align: center; padding: 2px 0 4px; align-items: end; }
+.compteurs-2 { grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+.compteurs-1 { grid-template-columns: 1fr; }
+.stat-libelle {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--doux);
+}
+.stat-valeur {
+  font-family: var(--police-titre); font-weight: 600; font-size: 2.3rem; line-height: 1.05;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.stat-total { font-size: 0.5em; font-weight: 500; color: var(--doux); }
+.compteurs-3 .stat:not(.stat-principale) .stat-valeur { font-size: 1.7rem; }
+
+/* champ de saisie : la forme est choisie par le jeu (page.saisie dans jeu.php : saisie-<forme>) */
+.saisie { display: flex; }
+
+/* champ de saisie, forme « plaque » : plaque émaillée de station (Stations, SNCF) */
+.saisie-plaque {
+  --plaque: var(--plaque-bleue); --plaque-bord: #f4f6f8; --plaque-texte: #ffffff;
+  display: flex;
+}
+.saisie-plaque input {
+  border: 0; border-radius: 7px; background: var(--plaque); color: var(--plaque-texte);
+  box-shadow: inset 0 0 0 3px var(--plaque), inset 0 0 0 5px var(--plaque-bord), 0 2px 0 rgba(0, 0, 0, 0.25), 0 3px 8px var(--ombre);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.saisie-plaque input {
+  flex: 1; min-width: 0; padding: 12px 16px; text-align: center;
+  font-family: var(--police-titre); font-size: 1.35rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.saisie-plaque input::placeholder {
+  color: rgba(255, 255, 255, 0.66); text-transform: none; letter-spacing: 0.01em; font-weight: 600; opacity: 1;
+  font-size: 0.72em;
+}
+.saisie-plaque input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--plaque), inset 0 0 0 5px var(--plaque-bord), 0 2px 0 rgba(0, 0, 0, 0.25), 0 0 0 3px var(--accent);
+}
+/* limite atteinte : plaque grisée */
+.saisie-plaque.ferme { --plaque: #8a929c; --plaque-bord: #dfe3e8; }
+.saisie-plaque.ferme input { cursor: not-allowed; box-shadow: inset 0 0 0 3px var(--plaque), inset 0 0 0 5px var(--plaque-bord); }
+.saisie-plaque.ferme input::placeholder { color: rgba(255, 255, 255, 0.92); }
+@media (prefers-color-scheme: dark) {
+  .saisie-plaque { --plaque-bord: #e6ebf1; }
+  .saisie-plaque.ferme { --plaque: #3a4553; --plaque-bord: #7d8896; }
+}
+/* champ de saisie, forme « lame » : lame jaune d'un poteau de randonnée (signalétique des itinéraires balisés), pointe à droite,
+   texte noir en capitales étroites, deux rivets, fixée sur un poteau gris (Sommets) */
+.saisie-lame {
+  --lame: #f7c600; --lame-sombre: #d9a900; --lame-texte: #15120c; --poteau: #8d949b;
+  position: relative; display: flex; padding: 6px 0 8px 18px;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 3px 5px var(--ombre));
+}
+/* poteau : un tube derrière la lame, qui dépasse en haut et en bas */
+.saisie-lame::before {
+  content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 11px; border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #6d737a, #c4c9ce 45%, #858c93 70%, #5e646a);
+}
+.saisie-lame input {
+  flex: 1; min-width: 0; margin-left: -12px; border: 0; border-radius: 3px 0 0 3px;
+  padding: 11px 40px 11px 30px; text-align: left; color: var(--lame-texte);
+  /* lame en flèche ; rivets à gauche (sur le poteau) ; léger bombé de la tôle */
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%);
+  background:
+    radial-gradient(circle at 13px 30%, #3b3427 0 2.2px, #fff3b0 2.6px, transparent 3.2px),
+    radial-gradient(circle at 13px 70%, #3b3427 0 2.2px, #fff3b0 2.6px, transparent 3.2px),
+    linear-gradient(180deg, #ffd83a 0%, var(--lame) 45%, var(--lame-sombre) 100%);
+  font-family: var(--police-titre); font-size: 1.4rem; font-weight: 700; letter-spacing: 0.03em;
+  text-transform: uppercase; transition: filter 0.15s;
+}
+.saisie-lame input::placeholder {
+  color: rgba(21, 18, 12, 0.58); text-transform: none; letter-spacing: 0.01em; font-weight: 600; opacity: 1;
+  font-size: 0.78em;
+}
+/* focus : la lame se cerne de noir (un contour ne suivrait pas la pointe) */
+.saisie-lame input:focus { outline: none; }
+.saisie-lame:focus-within {
+  filter: drop-shadow(0 0 0.8px #15120c) drop-shadow(0 0 0.8px #15120c) drop-shadow(0 0 0.6px #15120c)
+          drop-shadow(0 3px 5px var(--ombre));
+}
+/* réserve vide : lame délavée */
+.saisie-lame.ferme { --lame: #c9c3ad; --lame-sombre: #b3ad97; --lame-texte: #4a463c; }
+.saisie-lame.ferme input { cursor: not-allowed; }
+.saisie-lame.ferme input::placeholder { color: #4a463c; }
+.saisie.secoue { animation: secoue 0.32s; }
+@keyframes secoue {
+  20% { transform: translateX(-6px); } 40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); } 80% { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) { .saisie.secoue { animation: none; } }
+.message { min-height: 1.3em; font-size: 0.92rem; }
+.message.ok { color: var(--ok); }
+.message.erreur { color: var(--erreur); }
+.message.info { color: var(--encre); }
+.quota { font-size: 0.82rem; color: var(--doux); margin-top: -6px; }
+
+.onglets {
+  display: flex; gap: 14px; border-bottom: 1px solid var(--trait); position: sticky; top: 0; z-index: 2;
+  background: var(--papier); padding-top: 6px;
+}
+.onglets button {
+  border: 0; background: none; padding: 10px 4px 8px; border-bottom: 2px solid transparent; color: var(--doux);
+  font-weight: 600; font-size: 0.9rem;
+}
+.onglets button[aria-selected="true"] { color: var(--encre); border-bottom-color: var(--signal); }
+.onglets button span { font-weight: 500; color: var(--doux); }
+
+.outils-liste { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.outils-liste select {
+  flex: 1 1 30%; min-width: 0; padding: 5px 6px; border: 1px solid var(--trait); border-radius: 7px; font-size: 0.85rem;
+}
+
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nom droite" "badges droite";
+  gap: 2px 8px; padding: 6px 6px; border-bottom: 1px solid var(--trait-leger); cursor: pointer; border-radius: 6px;
+}
+.liste li:hover, .liste li:focus { background: var(--survol); outline: none; }
+.liste li.eclair { background: var(--eclair); }
+.liste .nom { grid-area: nom; font-weight: 600; overflow-wrap: anywhere; }
+.liste .badges { grid-area: badges; align-items: center; }
+.liste .dep, .infobulle .dep { font-size: 0.8rem; color: var(--doux); margin-right: 3px; }
+.liste .droite {
+  grid-area: droite; display: flex; align-items: center; gap: 6px; color: var(--doux); font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.liste .qui { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.liste .qui-nom { max-width: 8.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--encre); }
+.retirer { border: 0; background: none; color: var(--doux); font-size: 1.1rem; line-height: 1; padding: 0 3px; border-radius: 4px; }
+.retirer:hover { color: var(--erreur); background: var(--erreur-fond); }
+.vide { color: var(--doux); font-size: 0.9rem; }
+
+.badges { display: flex; flex-wrap: wrap; gap: 3px; }
+.badge {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.55em; height: 1.55em;
+  padding: 0 0.32em; border: 1.5px solid; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+  line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
+}
+.badge-ligne { border-radius: 4px; font-variant-numeric: tabular-nums; }
+.badge-dep { border-radius: 4px; border-color: var(--trait); color: var(--doux); background: var(--champ); font-variant-numeric: tabular-nums; }
+.puce {
+  display: inline-block; width: 11px; height: 11px; border-radius: 50%; flex: none;
+  box-shadow: 0 0 0 1.5px var(--papier), 0 0 0 2.2px var(--pale);
+}
+
+/* classement */
+.classement { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 0.92rem; }
+.classement th {
+  text-align: left; font-weight: 600; color: var(--doux); font-size: 0.72rem; padding: 10px 4px 6px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.classement th button { border: 0; background: none; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.classement th button.actif { color: var(--encre); }
+.classement th button.actif::after { content: " ▾"; }
+.classement td { padding: 6px 4px; border-bottom: 1px solid var(--trait-leger); vertical-align: middle; }
+.classement tbody tr { cursor: pointer; }
+.classement tbody tr:hover td, .classement tbody tr:focus td { background: var(--survol); }
+.classement tbody tr:focus { outline: none; }
+.classement tr.connecte td { font-weight: 650; background: var(--fond); }
+.classement tr.filtre td { background: var(--eclair); }
+.classement .rang { color: var(--doux); width: 1.8em; }
+.classement .joueur-contenu { display: inline-flex; align-items: center; gap: 8px; }
+.classement .nb, .classement th:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* quêtes */
+.quetes-filtre {
+  width: 100%; margin: 8px 0 2px; padding: 5px 6px; border: 1px solid var(--trait); border-radius: 7px; font-size: 0.85rem;
+}
+#quetes h3 { font-size: 0.95rem; margin: 12px 0 4px; }
+.section-quetes {
+  display: flex; align-items: baseline; gap: 6px; width: 100%; border: 0; background: none; padding: 4px 0; text-align: left;
+  font-weight: 700; font-size: 0.95rem;
+}
+.section-quetes .fleche { width: 1em; color: var(--doux); }
+.section-quetes .petit { font-weight: 500; }
+.quetes { list-style: none; margin: 0; padding: 0; }
+.quetes li { border-bottom: 1px solid var(--trait-leger); }
+.quete-tete {
+  width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "b t c" "r r r";
+  align-items: center; gap: 4px 8px; padding: 6px 4px; border: 0; background: none; text-align: left;
+}
+.quete-tete > .badge { grid-area: b; }
+.quete-tete:has(.quete-sous) { grid-template-areas: "b t c" "s s s" "r r r"; }
+.quete-tete .quete-sous { grid-area: s; font-size: 0.78rem; color: var(--doux); margin-top: -3px; }
+.quete-tete .quete-titre { grid-area: t; font-weight: 600; font-size: 0.9rem; }
+.quete-tete .quete-compte { grid-area: c; font-size: 0.82rem; color: var(--doux); font-variant-numeric: tabular-nums; }
+.quete-tete .barre { grid-area: r; height: 4px; background: var(--barre); border-radius: 2px; overflow: hidden; }
+.quete-tete .avance { display: block; height: 100%; background: var(--encre); border-radius: 2px; }
+.quetes li.faite .quete-compte { color: var(--ok); font-weight: 700; }
+.quete-noms { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 4px 10px; }
+.quete-noms p { width: 100%; margin: 0 0 4px; }
+.quete-nom {
+  display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--trait); background: var(--champ);
+  border-radius: 999px; padding: 2px 8px 2px 5px; font-size: 0.82rem;
+}
+
+.sources { margin-top: auto; font-size: 0.82rem; color: var(--doux); padding-top: 10px; }
+.sources summary { cursor: pointer; }
+.sources ul { padding-left: 1.2em; }
+
+.notifications {
+  position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 20; display: flex;
+  flex-direction: column; gap: 6px; pointer-events: none;
+}
+.notification {
+  background: var(--bouton); color: var(--bouton-texte); padding: 8px 14px; border-radius: 10px; font-weight: 600;
+  font-size: 0.92rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); transition: opacity 0.5s, transform 0.5s;
+}
+.notification.sort { opacity: 0; transform: translateY(-8px); }
+
+/* plein écran : seulement la carte */
+body.plein-ecran .commandes, body.plein-ecran .volets { display: none; }
+body.plein-ecran .cadre { grid-template-columns: 1fr; grid-template-rows: 1fr; grid-template-areas: "carte"; }
+
+/* ---------------------------------------------------------------- téléphone */
+
+@media (max-width: 820px) {
+  .compteurs-3 .stat:not(.stat-principale) .stat-valeur { font-size: 1.5rem; }
+  body.partie { height: auto; overflow: auto; }
+  .cadre { display: block; height: auto; }
+  .zone-carte { height: min(62vh, 112vw); height: min(62svh, 112vw); border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+  .commandes, .volets { border-right: 0; }
+  .commandes { padding: 12px 14px 8px; }
+  .stat-valeur { font-size: 2rem; }
+  .volets { overflow: visible; padding: 0 14px 24px; }
+  body.plein-ecran .zone-carte { position: fixed; inset: 0; height: auto; z-index: 10; }
+  .carte-boutons { top: 8px; right: 8px; }
+  .nuancier { grid-template-columns: repeat(8, 1fr); }
+}
+
+/* ---------------------------------------------------------------- administration (/admin/CLE) */
+
+body.admin { padding: 20px 16px 40px; }
+body.admin main { max-width: 72rem; margin: 0 auto; }
+.admin-fil { margin: 0 0 4px; font-size: 0.9rem; }
+.admin-jeux { max-width: 48rem; }
+body.admin h1 { font-family: var(--police-titre); text-transform: uppercase; color: var(--signal); margin: 0 0 6px; }
+.admin-partie { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--trait); }
+.admin-partie h2 { margin: 0 0 4px; font-size: 1.15rem; }
+/* parties vides (sans titre, nom ni joueur) : masquées tant que la case n'est pas cochée */
+.voir-vides { margin: 14px 6px 0 0; vertical-align: middle; }
+.voir-vides-label { cursor: pointer; vertical-align: middle; }
+#voir-vides:not(:checked) ~ .admin-partie.admin-vide { display: none; }
+.admin-partie h2 a { color: var(--encre); }
+.admin-defile { overflow-x: auto; }
+.admin-table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 0.9rem; }
+.admin-table th, .admin-table td { padding: 6px 10px; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; }
+.admin-table th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--doux); }
+.admin-table td.nb { text-align: right; font-variant-numeric: tabular-nums; }
+.admin-table code { font-size: 0.95rem; font-weight: 700; white-space: nowrap; }
+.admin-table a { word-break: break-all; }
+.admin-fusionne td { color: var(--doux); }
+.admin-limite { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 2px; font-size: 0.9rem; }
+.admin-limite label { display: flex; align-items: center; gap: 6px; }
+.admin-limite input[type=number] { width: 6.5em; padding: 4px 8px; border: 1px solid var(--trait); background: var(--champ); border-radius: 8px; }
+.admin-limite button { padding: 4px 12px; border: 1px solid var(--trait); background: var(--champ); border-radius: 8px; }
+.admin-fusion { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 2px; font-size: 0.9rem; }
+.admin-fusion label { display: flex; align-items: center; gap: 6px; }
+.admin-fusion select { max-width: 14em; padding: 4px 8px; border: 1px solid var(--trait); background: var(--champ); border-radius: 8px; }
+.admin-fusion button { padding: 4px 12px; border: 1px solid var(--trait); background: var(--champ); border-radius: 8px; }
+.admin-fusion p { flex-basis: 100%; margin: 2px 0 0; }
+.admin-ok { color: var(--signal); font-weight: 700; }
+.admin-err { color: #c62828; font-weight: 700; }
+
+/* option de l'annonce épique (jeux où elle est facultative) */
+.option-epique { display: flex; align-items: center; gap: 8px; margin: 16px 0 4px; padding-top: 12px; border-top: 1px solid var(--trait); font-size: 0.9rem; color: var(--doux); cursor: pointer; }
+.option-epique input { accent-color: var(--signal); width: 16px; height: 16px; margin: 0; }
+
+/* ---------------------------------------------------------------- annonce épique (défis remplis) */
+/* À la manière de la mort d'un boss dans Dark Souls : bande sombre en travers de l'écran, grand titre doré qui
+   grossit lentement avec un halo qui s'étend, puis tout s'efface. Durée : DUREE_EPIQUE dans app.js. */
+
+
+.epique {
+  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.45) 100%);
+  opacity: 0;
+}
+.epique-bande {
+  width: 100%; padding: 4.5vh 16px 4vh; text-align: center;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(4, 3, 2, 0.82) 22%, rgba(4, 3, 2, 0.82) 78%, rgba(0, 0, 0, 0) 100%);
+}
+.epique-titre { position: relative; display: inline-block; }
+.epique-texte, .epique-halo {
+  display: block; font-family: "Trajan Pro", "Cinzel", "Optima", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.1; white-space: nowrap;
+  font-size: clamp(1.7rem, 7.2vw, 5.4rem);
+}
+.epique-texte {
+  position: relative; color: #e9c46a;
+  background: linear-gradient(to bottom, #fff2c4 0%, #e9c46a 45%, #b8872e 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(233, 196, 106, 0.35)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.8));
+}
+.epique-halo {
+  position: absolute; left: 0; right: 0; top: 0; color: #f3d27a; filter: blur(10px); opacity: 0;
+}
+.epique-sous {
+  margin-top: 1.4vh; color: #d8cfb8; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+  font-size: clamp(0.95rem, 2.4vw, 1.5rem); letter-spacing: 0.06em; opacity: 0;
+}
+
+.epique.joue { animation: epique-fond 5.6s ease-in-out forwards; }
+.epique.joue .epique-bande { animation: epique-bande 5.6s ease-in-out forwards; }
+.epique.joue .epique-texte { animation: epique-texte 5.6s cubic-bezier(0.2, 0.6, 0.3, 1) forwards; }
+.epique.joue .epique-halo { animation: epique-halo 5.6s ease-out forwards; }
+.epique.joue .epique-sous { animation: epique-sous 5.6s ease-in-out forwards; }
+
+@keyframes epique-fond { 0% { opacity: 0; } 8% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes epique-bande { 0% { transform: scaleY(0.6); } 12% { transform: scaleY(1); } 100% { transform: scaleY(1); } }
+@keyframes epique-texte {
+  0% { opacity: 0; transform: scale(0.94); letter-spacing: 0.08em; }
+  18% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1.06); letter-spacing: 0.16em; }
+}
+@keyframes epique-halo {
+  0%, 10% { opacity: 0; transform: scale(1); }
+  24% { opacity: 0.75; transform: scale(1.04); }
+  70% { opacity: 0; transform: scale(1.3); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes epique-sous { 0%, 25% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; transform: none; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .epique.joue .epique-bande, .epique.joue .epique-texte, .epique.joue .epique-halo, .epique.joue .epique-sous { animation: none; }
+  .epique.joue .epique-texte, .epique.joue .epique-sous { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------- vue spectateur, page d'organisateur */
+.spectateur-note { margin: 2px 0 0; font-size: 0.86rem; color: var(--doux); }
+.spectateur-pastille {
+  display: inline-block; padding: 1px 8px; margin-right: 4px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+  letter-spacing: .03em; text-transform: uppercase; background: var(--encre); color: var(--fond);
+}
+.orga h1 { margin: 14px 0 6px; }
+.orga h2 { font-size: 1.1rem; margin: 26px 0 8px; }
+.orga .succes { padding: 8px 12px; border-radius: 8px; background: #dff3d8; color: #1f4d17; }
+.orga-reglages { margin-top: 14px; }
+.orga-reglages .reglage-titre { margin-bottom: 12px; }
+.orga-reglages .reglage-titre input { width: 100%; }
+.orga-lien { padding: 10px 0; border-top: 1px solid var(--trait); }
+.orga-lien-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.orga-lien input[type=text] { width: 100%; box-sizing: border-box; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.orga-lien form { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.orga-lien p { margin: 4px 0 0; }
+.petit-bouton {
+  border: 1px solid var(--trait); background: none; border-radius: 999px; padding: 2px 11px; font-size: 0.82rem;
+  color: var(--encre); text-decoration: none; cursor: pointer;
+}
+.petit-bouton:hover { border-color: var(--doux); }
+.petit-bouton.copie { background: #dff3d8; color: #1f4d17; }
+@media (prefers-color-scheme: dark) { .orga .succes, .petit-bouton.copie { background: #23401c; color: #cdeec2; } }
+/* en-tête des pages de partie : le nom du site reste sur une ligne, les boutons passent dessous s'il le faut */
+.entete .entete-haut { flex-wrap: wrap; row-gap: 6px; }
+.entete .entete-haut .site { white-space: nowrap; }
+.entete .entete-liens { margin-left: auto; }
+.orga-reglages .reglage-titre { display: block; }
+.orga-reglages .reglage-titre span { display: block; margin-bottom: 6px; }
+.orga-reglages .reglage-titre input { text-align: left; width: 100%; box-sizing: border-box; }
+.orga-lien input[type=text] {
+  padding: 6px 8px; border: 1px solid var(--trait); border-radius: 6px; background: var(--fond); color: var(--encre);
+}
+.orga .entete-haut .site {
+  font-family: var(--police-titre); font-weight: 700; font-size: 0.86rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--signal); text-decoration: none;
+}
+.orga .entete-haut .site-jeu { color: var(--doux); }
+
+/* Ordinateur : toute la colonne de gauche défile d'un bloc (saisie, compteurs, onglets), la carte reste à l'écran. */
+@media (min-width: 821px) {
+  body.partie { height: auto; overflow: visible; }
+  body.partie .cadre { height: auto; min-height: 100vh; min-height: 100dvh; grid-template-rows: auto 1fr; }
+  body.partie .zone-carte { grid-row: 1 / 3; position: sticky; top: 0; height: 100vh; height: 100dvh; align-self: start; }
+  body.partie .volets { overflow: visible; }
+  body.partie.plein-ecran .zone-carte { position: fixed; inset: 0; height: auto; z-index: 10; }
+}
+
+/* Longues listes : le navigateur ne met en page et ne dessine que les lignes proches de l'écran ; rien ne change à
+   l'affichage (taille retenue après le premier rendu de chaque ligne). */
+.liste > li { content-visibility: auto; contain-intrinsic-size: auto 44px; }
+
+/* Ouverture programmée : accueil (case « Ouvrir plus tard »), page d'organisateur */
+fieldset.ouverture { border: 0; margin: 16px 0 4px; padding: 0; }
+fieldset.ouverture legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.reglages-ouverture { margin: 10px 0 0 1.6em; }
+.reglages-ouverture[hidden] { display: none; }
+.reglage input[type=datetime-local], .orga-ouverture input[type=datetime-local] { width: auto; min-width: 12em; text-align: left; }
+.orga-ouverture { margin: 20px 0; }
+.orga-ouverture form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.orga-ouverture .reglage { flex: 1 1 100%; }
+
+/* Palmarès (moteur « noms », onglet Quêtes) : les 5 premiers joueurs de chaque catégorie */
+.palmares { margin: 0 0 6px; }
+.palmares-cat { padding: 7px 4px 8px; border-bottom: 1px solid var(--trait-leger); }
+.palmares-cat h4 { margin: 0 0 3px; font-size: 0.9rem; font-weight: 600; }
+.palmares-top { list-style: none; margin: 0; padding: 0; }
+.palmares-top li { display: flex; align-items: center; gap: 6px; padding: 1px 0; font-size: 0.86rem; }
+.palmares-top .rang { width: 1.2ch; flex: none; text-align: right; color: var(--doux); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+.palmares-top .puce { flex: none; }
+.palmares-nom { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.palmares-top li:first-child .palmares-nom { font-weight: 700; }
+.palmares-top li.moi .palmares-nom { text-decoration: underline; text-decoration-color: var(--trait); text-underline-offset: 3px; }
+.palmares-score { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--doux); }
+.palmares-vide { margin: 0; }
+.vues-quetes { display: inline-flex; margin: 8px 0 2px; border: 1px solid var(--trait); border-radius: 8px; padding: 2px; gap: 2px; }
+.vues-quetes input { position: absolute; opacity: 0; pointer-events: none; }
+.vues-quetes label { padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; color: var(--doux); }
+.vues-quetes input:checked + label { background: var(--encre); color: var(--champ); }
+.vues-quetes input:focus-visible + label { outline: 2px solid var(--encre); outline-offset: 1px; }
+.palmares-sous { margin: -2px 0 3px; font-size: 0.75rem; color: var(--doux); }
+
+/* Bouton « remonter en haut » (après un long défilement de la colonne de gauche ou de la page sur téléphone) */
+.haut-btn {
+  position: fixed; left: 342px; bottom: 16px; z-index: 30;   /* coin bas droit de la colonne de gauche (400 px) */
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--trait);
+  background: var(--champ); color: var(--encre); box-shadow: 0 2px 8px var(--ombre); cursor: pointer;
+  display: grid; place-items: center;
+}
+.haut-btn[hidden] { display: none; }
+.haut-btn:hover { color: var(--signal); }
+.haut-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.plein-ecran .haut-btn { display: none; }
+@media (max-width: 820px) { .haut-btn { left: auto; right: 16px; } }

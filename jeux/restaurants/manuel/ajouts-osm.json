@@ -1,0 +1,7 @@
+{
+  "note": "Éléments OSM ajoutés ou corrigés à la main, absents ou périmés dans les exports Overpass (même forme qu'un export Overpass ; remplacent l'élément de même identifiant). Baguette éclair : version 8 du nœud (8 juin 2026), postérieure à l'export de la bande 2 (1er juin).",
+  "elements": [
+    {"type": "node", "id": 992951498, "lat": 48.8224647, "lon": 2.3280138,
+     "tags": {"name": "Baguette éclair", "opening_hours": "Mo-Su 06:00-22:00", "shop": "bakery"}}
+  ]
+}

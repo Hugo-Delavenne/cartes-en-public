@@ -1,0 +1,66 @@
+<?php
+/* SNCF en commun : textes français propres au jeu (les textes communs sont dans noyau/lang/fr.php).
+   Les clés « js » sont transmises au navigateur. {x} : valeur insérée. */
+if (!defined('LANG_OK')) {
+    http_response_code(403);
+    exit;
+}
+return [
+    'regles.but' => 'Le but : retrouver ensemble, de mémoire, les 2 416 gares de France où s’arrêtent TER, Intercités et TGV.',
+    'regles.saisie' => 'Tapez le nom d’une gare et validez. Accents, tirets et majuscules ne comptent pas ; « St » vaut « Saint ».',
+    'site' => 'SNCF en commun',
+    'court' => 'SNCF',
+    'carte.desc' => 'Les 2 416 gares de France où s’arrêtent TER, Intercités et TGV.',
+
+    'saisie.placeholder' => 'Nom d’une gare',
+    'onglet.liste' => 'Gares',
+    'stat.gares' => 'Gares',
+    'stat.deps' => 'Départements',
+    'stat.lignes' => 'Lignes',
+    'tri.lignes' => 'Plus de lignes',
+    'filtre.zone' => 'Région ou département',
+    'filtre.ligne' => 'Ligne',
+    'classement.gares' => 'Gares',
+    'classement.deps' => 'Départements',
+    'classement.aide' => 'Survoler un joueur : la carte ne montre que ses gares. Cliquer : garder ce filtre. Départements : ceux où le joueur a trouvé au moins une gare.',
+    'quetes.filtre' => 'Région des quêtes',
+    'sources.1' => 'Gares : SNCF, « Gares de voyageurs » (data.sncf.com).',
+    'sources.2' => 'Gares gardées et noms des applis : SNCF Voyageurs, GTFS « Horaires SNCF » (data.gouv.fr, ODbL), du 13 octobre 2026 au 31 mars 2027 : toute gare où s’arrête au moins un TER, Intercités ou TGV, plus les arrêts TER absents du premier fichier.',
+    'sources.3' => 'Lignes, voies et autres noms officiels : SNCF Réseau, « Liste des gares » et « Fichier de formes des lignes du RFN » (data.sncf.com).',
+    'sources.4' => 'Contours des départements : IGN Admin Express, repris du jeu Communes.',
+    'sources.5' => 'Les gares sont placées en projection Lambert-93, calée sur les contours des communes du même jeu.',
+    'apercu.gares.1' => '{n} gare sur {total}',
+    'apercu.gares.n' => '{n} gares sur {total}',
+    'apercu.deps.1' => '{n} département complet sur {total}',
+    'apercu.deps.n' => '{n} départements complets sur {total}',
+    'apercu.lignes.1' => '{n} ligne complète sur {total}',
+    'apercu.lignes.n' => '{n} lignes complètes sur {total}',
+
+    'js' => [
+        'ligne.nom' => 'Ligne {code} · {regions}',
+        'ligne.detail' => 'ligne {code} du réseau ferré national',
+        'ligne.derivee' => ' ; nom fait de ses gares extrêmes',
+        'toute_france' => 'Toute la France',
+        'toute_region' => 'Toute la région',
+        'toutes_lignes' => 'Toutes les lignes',
+        'quetes.toutes_regions' => 'Toutes les régions',
+        'section.region' => 'Régions',
+        'section.dep' => 'Départements',
+        'section.ligne' => 'Lignes',
+        'section.famille' => 'Familles de gares',
+        'epique.ligne' => 'Ligne remplie',
+        'epique.dep' => 'Département rempli',
+        'epique.region' => 'Région remplie',
+        'epique.famille' => 'Famille remplie',
+        'fam.tgv' => 'Gares TGV hors des villes',
+        'fam.tgv.d' => 'gares TGV à l’écart de la ville qu’elles desservent, plus loin que son centre et que sa gare principale',
+        'fam.aero' => 'Aéroports',
+        'fam.aero.d' => 'gares des aéroports, avec ou sans le mot dans leur nom',
+        'fam.ephemere' => 'Éphémère',
+        'fam.ephemere.d' => 'Une gare qui n’existe presque jamais.',
+        'epique.ephemere' => 'Apparition',
+        'msg.inconnu' => 'Aucune gare ne s’appelle « {nom} ».',
+        'msg.gares' => '{n} gares : ',
+        'rejeu.compte' => '{date} · {n} gares',
+    ],
+];

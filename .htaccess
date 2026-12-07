@@ -1,0 +1,35 @@
+# Cartes en commun : Apache + mod_rewrite (AllowOverride All). Voir README.md.
+Options -Indexes
+RewriteEngine On
+
+# fichiers privés : 403 (réglages, code serveur, textes, outils et données de construction, fichiers cachés)
+RewriteRule ^(config\.php|db\.php|README\.md)$ - [F,L]
+RewriteRule ^(noyau|sql|outils)(/|$) - [F,L]
+RewriteRule ^jeux/[^/]+/(jeu\.php|serveur\.php|README\.md|lang|vues|sql|outils|manuel)(/|$) - [F,L]
+RewriteRule (^|/)\. - [F,L]
+
+# fichiers servis tels quels s'ils existent : commun/, jeux/<jeu>/assets/, jeux/<jeu>/data/
+RewriteCond %{REQUEST_URI} ^/(commun/|jeux/[a-z0-9]+/(assets|data)/)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# tout le reste : index.php (accueil, parties, administration, page « introuvable »)
+RewriteCond %{REQUEST_URI} !^/index\.php$
+RewriteRule ^ index.php [L]
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType application/json .json
+  AddType font/woff .woff
+  AddType font/ttf .ttf
+</IfModule>
+<IfModule mod_headers.c>
+  # fichiers demandés avec ?v=N (VERSION_COMMUN de config.php, version de jeu.php) : gardés en cache
+  <FilesMatch "\.(js|css|json|webp|woff|ttf|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/json text/css application/javascript text/javascript font/ttf
+</IfModule>

@@ -1,0 +1,35 @@
+{
+ "_": "Lignes de la version marseillaise. « gtfs » : lignes RTM lues dans le GTFS de la Métropole (route_id). « manuelles » : lignes absentes du GTFS (tram d'Aubagne : ligne sans aucune course dans le GTFS d'octobre 2026), gares dans l'ordre, positions OpenStreetMap. « ter » : axes TER coupés à la limite de la Métropole, gares dans l'ordre, noms du fichier SNCF « Gares de voyageurs ». Les noms courts et les couleurs des axes TER ne sont pas officiels (le TER Zou ! ne numérote pas ses lignes, et le GTFS leur donne à toutes la même couleur).",
+ "gtfs": [
+  {"id": "M1", "route": "RTM-116", "mode": "metro", "n": "M1"},
+  {"id": "M2", "route": "RTM-125", "mode": "metro", "n": "M2"},
+  {"id": "T1", "route": "RTM-2", "mode": "tram", "n": "T1"},
+  {"id": "T2", "route": "RTM-47", "mode": "tram", "n": "T2"},
+  {"id": "T3", "route": "RTM-48", "mode": "tram", "n": "T3"}
+ ],
+ "manuelles": [
+  {"id": "TA", "mode": "tram", "n": "T", "nl": "Tram d’Aubagne", "couleur": "#ff0000",
+   "source": "Wikipédia, « Tramway d'Aubagne » (liste des stations) ; positions OpenStreetMap ; couleur : GTFS (route AUB-T)",
+   "gares": [
+    {"nom": "Aubagne", "osm": "Gare d'Aubagne", "autres": ["Gare d'Aubagne"]},
+    {"nom": "Martin Luther King"},
+    {"nom": "Ravel Decroix"},
+    {"nom": "La Tourtelle"},
+    {"nom": "Piscine Alain Bernard", "osm": "Piscine Alain Bernard - Oasis du Charrel", "autres": ["Piscine Alain Bernard / Oasis du Charrel"]},
+    {"nom": "Château Blanc"},
+    {"nom": "Le Charrel", "osm": "Colette Molina - Le Charrel"}
+   ]}
+ ],
+ "ter": [
+  {"id": "AIX", "n": "Aix", "nl": "TER Marseille – Aix – Pertuis", "couleur": "#7b3fa0",
+   "gares": ["Marseille Saint-Charles", "Picon Busserine", "Sainte-Marthe en Provence", "Saint-Joseph le Castellas", "Saint-Antoine", "Septèmes-les-Vallons", "Simiane-Collongue", "Gardanne", "Aix-en-Provence", "Meyrargues", "Pertuis"]},
+  {"id": "CIO", "n": "Ciotat", "nl": "TER Marseille – Aubagne – La Ciotat", "couleur": "#00877a",
+   "gares": ["Marseille Saint-Charles", "Marseille Blancarde", "La Pomme", "Saint-Marcel", "La Barasse", "La Penne-sur-Huveaune", "Aubagne", "Cassis", "La Ciotat - Ceyreste"]},
+  {"id": "CB", "n": "Côte Bleue", "nl": "TER Côte Bleue : Marseille – Martigues – Miramas", "couleur": "#1f4e9c",
+   "gares": ["Marseille Saint-Charles", "Arenc Euroméditerranée", "L'Estaque", "Niolon", "La Redonne Ensuès", "Carry-le-Rouet", "Sausset-les-Pins", "La Couronne Carro", "Martigues", "Croix Sainte", "Port-de-Bouc", "Fos-sur-Mer", "Rassuen", "Istres", "Miramas"]},
+  {"id": "MIR", "n": "Miramas", "nl": "TER Marseille – Vitrolles – Miramas – Sénas", "couleur": "#a8572b",
+   "gares": ["Marseille Saint-Charles", "L'Estaque", "Pas des Lanciers", "Vitrolles Aéroport Marseille Provence", "Rognac", "Saint-Chamas", "Miramas", "Salon-de-Provence", "Lamanon", "Sénas"]},
+  {"id": "TGV", "n": "Aix TGV", "nl": "TER Marseille – Aix-en-Provence TGV", "couleur": "#6d7580",
+   "gares": ["Marseille Saint-Charles", "Aix-en-Provence TGV"]}
+ ]
+}

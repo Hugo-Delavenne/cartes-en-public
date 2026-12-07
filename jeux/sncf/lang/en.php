@@ -1,0 +1,66 @@
+<?php
+/* SNCF en commun: English texts specific to the game (common texts are in noyau/lang/en.php).
+   Keys under "js" are sent to the browser. {x}: inserted value. Station names stay in French. */
+if (!defined('LANG_OK')) {
+    http_response_code(403);
+    exit;
+}
+return [
+    'regles.but' => 'The goal: together, from memory, name the 2,416 stations in France served by TER, Intercités and TGV trains.',
+    'regles.saisie' => 'Type the name of a station and press Enter. Accents, hyphens and capitals don’t matter; “St” stands for “Saint”.',
+    'site' => 'SNCF en commun',
+    'court' => 'SNCF',
+    'carte.desc' => 'The 2,416 stations in France served by TER, Intercités and TGV trains.',
+
+    'saisie.placeholder' => 'Name of a station',
+    'onglet.liste' => 'Stations',
+    'stat.gares' => 'Stations',
+    'stat.deps' => 'Départements',
+    'stat.lignes' => 'Lines',
+    'tri.lignes' => 'Most lines',
+    'filtre.zone' => 'Region or département',
+    'filtre.ligne' => 'Line',
+    'classement.gares' => 'Stations',
+    'classement.deps' => 'Départements',
+    'classement.aide' => 'Hover over a player: the map shows only their stations. Click: keep this filter. Départements: those where the player found at least one station.',
+    'quetes.filtre' => 'Region of the quests',
+    'sources.1' => 'Stations: SNCF, “Gares de voyageurs” (data.sncf.com).',
+    'sources.2' => 'Stations kept and names used in SNCF apps: SNCF Voyageurs, “Horaires SNCF” GTFS (data.gouv.fr, ODbL), 13 October 2026 to 31 March 2027: every station where at least one TER, Intercités or TGV train stops, plus TER stops missing from the first file.',
+    'sources.3' => 'Lines, tracks and other official names: SNCF Réseau, “Liste des gares” and “Fichier de formes des lignes du RFN” (data.sncf.com).',
+    'sources.4' => 'Département boundaries: IGN Admin Express, taken from the Communes game.',
+    'sources.5' => 'Stations are placed with the Lambert-93 projection, fitted to the commune boundaries of the same game.',
+    'apercu.gares.1' => '{n} station out of {total}',
+    'apercu.gares.n' => '{n} stations out of {total}',
+    'apercu.deps.1' => '{n} complete département out of {total}',
+    'apercu.deps.n' => '{n} complete départements out of {total}',
+    'apercu.lignes.1' => '{n} complete line out of {total}',
+    'apercu.lignes.n' => '{n} complete lines out of {total}',
+
+    'js' => [
+        'ligne.nom' => 'Line {code} · {regions}',
+        'ligne.detail' => 'line {code} of the national rail network',
+        'ligne.derivee' => '; named after its end stations',
+        'toute_france' => 'All of France',
+        'toute_region' => 'Whole region',
+        'toutes_lignes' => 'All lines',
+        'quetes.toutes_regions' => 'All regions',
+        'section.region' => 'Regions',
+        'section.dep' => 'Départements',
+        'section.ligne' => 'Lines',
+        'section.famille' => 'Station families',
+        'epique.ligne' => 'Line completed',
+        'epique.dep' => 'Département completed',
+        'epique.region' => 'Region completed',
+        'epique.famille' => 'Family completed',
+        'fam.tgv' => 'Out-of-town TGV stations',
+        'fam.tgv.d' => 'TGV stations away from the town they serve, further out than its centre and its main station',
+        'fam.aero' => 'Airports',
+        'fam.aero.d' => 'airport stations, with or without the word in their name',
+        'fam.ephemere' => 'Ephemeral',
+        'fam.ephemere.d' => 'A station that almost never exists.',
+        'epique.ephemere' => 'Apparition',
+        'msg.inconnu' => 'No station is called “{nom}”.',
+        'msg.gares' => '{n} stations: ',
+        'rejeu.compte' => '{date} · {n} stations',
+    ],
+];

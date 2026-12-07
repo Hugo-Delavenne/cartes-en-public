@@ -1,0 +1,7 @@
+/* Cartes en commun : polices du site, chargées par toutes les pages (jeux compris). */
+/* Barlow et Barlow Condensed (Jeremy Tribby, licence SIL Open Font License 1.1, polices/OFL.txt), servies par le site */
+@font-face { font-family: "Barlow"; font-weight: 400; font-style: normal; font-display: swap; src: url("polices/Barlow-Regular.woff") format("woff"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-style: normal; font-display: swap; src: url("polices/Barlow-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("polices/BarlowCondensed-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("polices/BarlowCondensed-Bold.woff") format("woff"); }
+

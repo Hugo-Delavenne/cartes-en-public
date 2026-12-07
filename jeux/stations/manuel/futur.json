@@ -1,0 +1,325 @@
+{
+ "_doc": "Gares pas encore ouvertes, tenues à la main. 'lignes' : lignes nouvelles (Grand Paris Express). 'prolongements' : gares futures de lignes déjà en service. pos : [lon, lat], \"ligne:nom\" (position d'une gare en service) ou \"osm:nom\" (point de l'export OpenStreetMap). estime = position devinée (recalée sur le tracé OSM quand il existe). verifier = nom à confirmer. Retirer une gare d'ici quand elle ouvre : elle arrive alors par arrets-lignes.csv.",
+ "sources": [
+  "IDFM, fiche projet métro 15 Sud (noms provisoires) : https://www.iledefrance-mobilites.fr/medias/portail-idfm-projets/25916892-f024-467d-a206-8e0f011363d3_fiche-metro15-sud.pdf",
+  "Wikipédia, articles des lignes 15, 16, 17 et 18 (consultés le 11 octobre 2026)",
+  "AFP, septembre 2026 : gares de la première section de la ligne 18 (Massy-Palaiseau, Polytechnique, Université Paris-Saclay, Christ de Saclay)",
+  "T1 Asnières – Colombes : site du projet https://www.t1asnierescolombes.fr/recherche-station/ (noms de l'avant-projet 2017) ; mise en service vers 2032 selon Sortir à Paris",
+  "T13 phase 2 : IDFM, https://www.iledefrance-mobilites.fr/en/le-reseau/projets/tram-t13-prolongement/parcourir-le-trace (noms provisoires) ; mise en service fin 2028",
+  "IDFM, fiche projet métro 17 (2018, noms provisoires) : gare « Aéroport Charles de Gaulle 2 (Terminal 2) », même nom que la gare du RER B : https://www.iledefrance-mobilites.fr/medias/portail-idfm/8f26c204-29ab-49ed-9b0d-1b484a6617cb_FP-2018_Metro-17_MEL.pdf"
+ ],
+ "lignes": {
+  "15": {
+   "couleur": "#a50034",
+   "ouverture": "Sud : avril 2027 annoncé ; Ouest et Est : après 2030",
+   "troncons": [
+    [
+     "Pont de Sèvres",
+     "Issy RER",
+     "Fort d'Issy - Vanves - Clamart",
+     "Châtillon - Montrouge",
+     "Bagneux - Lucie Aubrac",
+     "Arcueil - Cachan",
+     "Villejuif - Gustave Roussy",
+     "Villejuif - Louis Aragon",
+     "Vitry Centre",
+     "Les Ardoines",
+     "Le Vert de Maisons",
+     "Créteil - L'Échat",
+     "Saint-Maur - Créteil",
+     "Champigny Centre",
+     "Villiers - Champigny - Bry",
+     "Noisy - Champs"
+    ],
+    [
+     "Champigny Centre",
+     "Nogent - Le Perreux",
+     "Val de Fontenay",
+     "Rosny - Bois-Perrier",
+     "Bondy",
+     "Pont de Bondy",
+     "Bobigny Pablo Picasso",
+     "Drancy - Bobigny",
+     "Fort d'Aubervilliers",
+     "Mairie d'Aubervilliers",
+     "Stade de France",
+     "Saint-Denis - Pleyel"
+    ],
+    [
+     "Saint-Denis - Pleyel",
+     "Les Grésillons",
+     "Les Agnettes",
+     "Bois-Colombes",
+     "Bécon-les-Bruyères",
+     "La Défense",
+     "Nanterre La Folie",
+     "Nanterre La Boule",
+     "Rueil - Suresnes Mont Valérien",
+     "Saint-Cloud",
+     "Pont de Sèvres"
+    ]
+   ]
+  },
+  "16": {
+   "couleur": "#f28fbb",
+   "ouverture": "2028 au plus tôt",
+   "troncons": [
+    [
+     "Saint-Denis - Pleyel",
+     "La Courneuve - Six Routes",
+     "Le Bourget RER",
+     "Parc du Blanc-Mesnil",
+     "Aulnay Val Francilia",
+     "Sevran Beaudottes",
+     "Sevran Livry",
+     "Clichy - Montfermeil",
+     "Chelles - Gournay",
+     "Noisy - Champs"
+    ]
+   ]
+  },
+  "17": {
+   "couleur": "#d5c900",
+   "ouverture": "2029 au plus tôt",
+   "troncons": [
+    [
+     "Saint-Denis - Pleyel",
+     "La Courneuve - Six Routes",
+     "Le Bourget RER",
+     "Le Bourget - Aéroport",
+     "Triangle de Gonesse",
+     "Parc des Expositions",
+     "Aéroport Charles de Gaulle 2 (Terminal 2)",
+     "Le Mesnil-Amelot"
+    ]
+   ]
+  },
+  "18": {
+   "couleur": "#00a88f",
+   "ouverture": "Massy-Palaiseau – Christ de Saclay : début décembre 2026 annoncé",
+   "troncons": [
+    [
+     "Aéroport d'Orly",
+     "Antonypôle",
+     "Massy Opéra",
+     "Massy - Palaiseau",
+     "Polytechnique",
+     "Université Paris-Saclay",
+     "Christ de Saclay",
+     "Saint-Quentin Est",
+     "Satory",
+     "Versailles Chantiers"
+    ]
+   ]
+  }
+ },
+ "prolongements": {
+  "T1": {
+   "ouverture": "Asnières – Colombes : vers 2032",
+   "troncons": [
+    [
+     "Asnières - Quatre Routes",
+     "Champarons",
+     "Caillebotte",
+     "Gare du Stade",
+     "Valmy",
+     "Pierre de Coubertin",
+     "Stade Yves du Manoir",
+     "Île Marante",
+     "Hôpital Louis Mourier",
+     "Rue de Seine",
+     "Parc Pierre Lagravère",
+     "Petit-Colombes"
+    ]
+   ]
+  },
+  "T13": {
+   "ouverture": "Saint-Germain-en-Laye – Achères : fin 2028",
+   "troncons": [
+    [
+     "Lisière Pereire",
+     "Poissy Gambetta",
+     "Poissy RER",
+     "Poissy ZAC",
+     "Achères-Ville RER"
+    ]
+   ]
+  }
+ },
+ "nouvelles": {
+  "Issy RER": {
+   "pos": "C:Issy"
+  },
+  "Fort d'Issy - Vanves - Clamart": {
+   "pos": "N:Clamart"
+  },
+  "Vitry Centre": {
+   "pos": [
+    2.387,
+    48.79
+   ],
+   "verifier": "peut-être « Mairie de Vitry-sur-Seine », comme l'arrêt du T9 au même endroit"
+  },
+  "Champigny Centre": {
+   "pos": [
+    2.513,
+    48.8165
+   ],
+   "estime": true
+  },
+  "Villiers - Champigny - Bry": {
+   "pos": [
+    2.539,
+    48.827
+   ],
+   "estime": true
+  },
+  "Drancy - Bobigny": {
+   "pos": "T1:Drancy - Avenir"
+  },
+  "Stade de France": {
+   "pos": "D:Stade de France Saint-Denis"
+  },
+  "Nanterre La Boule": {
+   "pos": [
+    2.201,
+    48.885
+   ],
+   "estime": true
+  },
+  "Rueil - Suresnes Mont Valérien": {
+   "pos": [
+    2.2006,
+    48.8697
+   ],
+   "estime": true,
+   "verifier": "nom officiel avec guillemets : Rueil – Suresnes « Mont-Valérien »"
+  },
+  "La Courneuve - Six Routes": {
+   "pos": "osm:La Courneuve - Six Routes"
+  },
+  "Le Bourget RER": {
+   "pos": "osm:Le Bourget",
+   "verifier": "le RER B et le T11 disent « Le Bourget »"
+  },
+  "Parc du Blanc-Mesnil": {
+   "pos": "osm:Parc du Blanc-Mesnil"
+  },
+  "Aulnay Val Francilia": {
+   "pos": "osm:Aulnay – Val Francilia"
+  },
+  "Clichy - Montfermeil": {
+   "pos": [
+    2.556,
+    48.904
+   ],
+   "estime": true
+  },
+  "Le Bourget - Aéroport": {
+   "pos": "osm:Le Bourget - Aéroport"
+  },
+  "Triangle de Gonesse": {
+   "pos": "osm:Gonesse"
+  },
+  "Le Mesnil-Amelot": {
+   "pos": "osm:Le Mesnil-Amelot"
+  },
+  "Antonypôle": {
+   "pos": [
+    2.3005,
+    48.7365
+   ],
+   "estime": true
+  },
+  "Massy Opéra": {
+   "pos": "osm:Massy Opéra"
+  },
+  "Polytechnique": {
+   "pos": [
+    2.206,
+    48.714
+   ],
+   "estime": true
+  },
+  "Université Paris-Saclay": {
+   "pos": [
+    2.172,
+    48.7105
+   ],
+   "estime": true
+  },
+  "Christ de Saclay": {
+   "pos": "osm:CEA Saint-Aubin"
+  },
+  "Saint-Quentin Est": {
+   "pos": [
+    2.086,
+    48.772
+   ],
+   "estime": true,
+   "verifier": "Wikipédia parle aussi de « Guyancourt »"
+  },
+  "Satory": {
+   "pos": "osm:Satory"
+  },
+  "Champarons": {
+   "pos": "osm:Champarons"
+  },
+  "Caillebotte": {
+   "pos": "osm:Fossés Jean",
+   "verifier": "à l'emplacement que OpenStreetMap appelle « Fossés Jean »"
+  },
+  "Gare du Stade": {
+   "pos": "osm:Gare du Stade"
+  },
+  "Valmy": {
+   "pos": "osm:Valmy Nord",
+   "verifier": "OpenStreetMap dit « Valmy Nord »"
+  },
+  "Pierre de Coubertin": {
+   "pos": "osm:Pierre de Coubertin"
+  },
+  "Stade Yves du Manoir": {
+   "pos": "osm:Stade Yves du Manoir"
+  },
+  "Île Marante": {
+   "pos": "osm:Île Marante"
+  },
+  "Hôpital Louis Mourier": {
+   "pos": "osm:Charles Péguy",
+   "verifier": "à l'emplacement que OpenStreetMap appelle « Charles Péguy »"
+  },
+  "Rue de Seine": {
+   "pos": "osm:Les Grèves",
+   "verifier": "à l'emplacement que OpenStreetMap appelle « Les Grèves »"
+  },
+  "Parc Pierre Lagravère": {
+   "pos": "T2:Parc Pierre Lagravère",
+   "verifier": "même nom que l'arrêt du T2 : compte pour un seul nom"
+  },
+  "Petit-Colombes": {
+   "pos": "osm:Gabriel Péri",
+   "verifier": "à l'emplacement que OpenStreetMap appelle « Gabriel Péri »"
+  },
+  "Poissy Gambetta": {
+   "pos": [
+    2.048,
+    48.925
+   ],
+   "estime": true
+  },
+  "Poissy RER": {
+   "pos": "A:Poissy"
+  },
+  "Poissy ZAC": {
+   "pos": [
+    2.056,
+    48.952
+   ],
+   "estime": true
+  },
+  "Achères-Ville RER": {
+   "pos": "A:Achères Ville"
+  }
+ }
+}

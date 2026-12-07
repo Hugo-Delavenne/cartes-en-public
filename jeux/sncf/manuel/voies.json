@@ -1,0 +1,59 @@
+{
+  "_": "Tenu à la main : voies exploitées absentes du fichier de formes du RFN (tracé approximatif, quelques points en longitude, latitude), ajoutées au réseau avant le calcul des voies parcourues par les trains de voyageurs.",
+  "voies": [
+    {
+      "nom": "LGV Interconnexion Est, de Roissy à la LGV Sud-Est par Marne-la-Vallée Chessy",
+      "ligne": "",
+      "raison": "absente du fichier de formes : les TGV de Roissy et de Marne-la-Vallée vers le sud-est passaient par Paris ; points de passage : bout de la section 025000, raccordements 226321 et 226320 vers la LGV Est, gare de Chessy, bout de la section 752100 (Moisenay)",
+      "points": [
+        [
+          2.6143,
+          48.9566
+        ],
+        [
+          2.6898,
+          48.9562
+        ],
+        [
+          2.7287,
+          48.9346
+        ],
+        [
+          2.783,
+          48.8701
+        ],
+        [
+          2.745,
+          48.8
+        ],
+        [
+          2.715,
+          48.7
+        ],
+        [
+          2.735,
+          48.62
+        ],
+        [
+          2.7536,
+          48.5691
+        ]
+      ]
+    },
+    {
+      "nom": "LGV Interconnexion Est, de Roissy à la LGV Nord (Vémars)",
+      "ligne": "",
+      "raison": "absente du fichier de formes : les TGV de Roissy vers Lille passaient par Paris ; de la gare de Roissy au point le plus proche de la LGV Nord (226000)",
+      "points": [
+        [
+          2.5709,
+          49.004
+        ],
+        [
+          2.5696,
+          49.0596
+        ]
+      ]
+    }
+  ]
+}
